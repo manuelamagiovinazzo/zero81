@@ -12,6 +12,8 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\WhereToFindUsController;
 use App\Models\Menus;
 
+
+Route::get('/admin/orders', [OrderController::class, 'index'])->name('admin.orders')->middleware('auth');
 // Home route (pagina principale) - accessibile senza login
 Route::get('/', function () {
     return view('welcome'); // Home page visibile senza login
@@ -28,8 +30,16 @@ Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
 
 // **Rotte per l'area admin - generalmente richiede login**
-Route::get('/admin/orders', [OrderController::class, 'index'])->name('admin.orders')->middleware('auth'); // Aggiunto middleware per autenticazione
-Route::get('/admin/orders/{id}', [OrderController::class, 'show'])->name('admin.orders.show')->middleware('auth'); // Dettagli ordine
+// Mostra il form di login quando accedi con GET
+Route::get('/admin/login', [LoginController::class, 'showLoginForm'])->name('admin.login');
+
+// Gestisce il login quando invii il form con POST
+Route::post('/admin/login', [LoginController::class, 'login'])->name('admin.login.post');
+
+// Gestisce il logout con POST
+Route::post('/admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
+
+
 
 // Rotte di autenticazione, incluse login, registrazione, etc.
 Auth::routes(); // Questa linea include tutte le rotte di autenticazione predefinite (login, register, etc.)

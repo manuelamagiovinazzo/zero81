@@ -7,55 +7,42 @@
     <title>{{ config('app.name', 'Zero81') }}</title>
 
     <!-- Fonts -->
-    <link href="{https://fonts.bunny.net/css?family=Nunito}" rel="stylesheet">
+    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
     <!-- CSS -->
-    {{-- Carica il file CSS --}}
-    <link href="{{ asset('css/main.css')}}" rel="stylesheet">
+    <link href="{{ asset('css/main.css') }}" rel="stylesheet">
 </head>
-<body>
+<body class="bg-dark text-light">
     <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                    {{ config('app.name', 'Laravel') }}
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+        
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark shadow-sm">
+            <div class="container d-flex justify-content-end">
+                @auth
+                    <!-- Pulsante Logout -->
+                    <a href="{{ route('admin.logout') }}"
+                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                        class="btn btn-danger fw-bold">
+                        🚪 Logout
+                    </a>
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav ms-auto">
-                        @guest
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                            </li>
-                        @else
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('home') }}">Dashboard</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ route('logout') }}"
-                                   onclick="event.preventDefault();
-                                             document.getElementById('logout-form').submit();">
-                                    {{ __('Logout') }}
-                                </a>
-                            </li>
-                        @endguest
-                    </ul>
-                </div>
+                    <!-- Form Logout -->
+                    <form id="logout-form" action="{{ route('admin.logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                @endauth
             </div>
         </nav>
 
+        <!-- Contenuto della pagina -->
         <main class="py-4">
-            @yield('content')  {{-- Mostra il contenuto della vista --}}
+            @yield('content')
         </main>
     </div>
 
-    <script src="{{ asset('js/main.js') }}"></script>  {{-- Carica il file JS --}}
+    <!-- JavaScript -->
+    <script src="{{ asset('js/main.js') }}"></script>
 </body>
 </html>
+
 

@@ -1,20 +1,24 @@
-{{-- resources/views/home.blade.php --}}
-@extends('layouts.app')  {{-- Usa il layout base, se ne hai uno --}}
+@extends('layouts.app')
 
 @section('content')
-    <div class="container">
-        <h1>Benvenuto nella tua applicazione!</h1>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Box centrale -->
+            <div class="card bg-dark text-light shadow-lg p-4">
+                <div class="card-body text-center">
+                    <h1 class="card-title text-warning fw-bold">🎉 Benvenuto nel Pannello Admin!</h1>
+                    <p class="card-text lead">Gestisci gli ordini in modo rapido e semplice.</p>
 
-        <div class="row">
-            <!-- Pulsante per il menù -->
-            <div class="col-md-6">
-                <a href="{{ url('/menus') }}" class="btn btn-primary btn-lg btn-block">Vai al Menù</a>
-            </div>
+                    <hr class="border-light my-4">
 
-            <!-- Pulsante per fare un ordine -->
-            <div class="col-md-6">
-                <a href="{{ url('/order') }}" class="btn btn-success btn-lg btn-block">Fai un Ordine</a>
+                    <!-- Pulsante per gli Ordini -->
+                    <a href="{{ url('/admin/orders') }}" class="btn btn-lg btn-info w-100 fw-bold py-3 shadow">
+                        📦 Visualizza Ordini
+                    </a>
+                </div>
             </div>
         </div>
     </div>
+</div>
 @endsection

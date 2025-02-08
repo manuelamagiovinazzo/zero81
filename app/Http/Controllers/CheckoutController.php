@@ -3,42 +3,54 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Order;
 
 class CheckoutController extends Controller
 {
     // Mostra la pagina di checkout
     public function index()
     {
-        return view('checkout.index'); // Mostra la vista di checkout
+        return view('checkout.index');
     }
 
-    // Conferma l'ordine
+    // Conferma l'ordine e lo salva nel database
     public function confirmOrder(Request $request)
     {
-        // Recupera i dati inviati dal form (es. fascia oraria, nome, telefono, ecc.)
-        $deliveryTime = $request->input('delivery_time');
-        $name = $request->input('name');
-        $phone = $request->input('phone');
-        $address = $request->input('delivery_address');
-        $paymentMethod = $request->input('payment_method');
-
-        // Salva l'ordine nel database o nella sessione (puoi adattarlo come vuoi)
-        // Supponiamo che il modello Order venga utilizzato
-        // $order = Order::create([...]);
-
-        // Dopo aver salvato l'ordine, reindirizziamo l'utente alla pagina di conferma
-        // Passiamo la fascia oraria e gli altri dettagli tramite la sessione o il redirect
-        session()->flash('order_details', [
-            'delivery_time' => $deliveryTime,
-            'name' => $name,
-            'phone' => $phone,
-            'address' => $address,
-            'payment_method' => $paymentMethod,
+        // Validazione dei dati
+        $request->validate([
+            'delivery_time' => 'required|string',
+            'name' => 'required|string|max:255',
+            'phone' => 'required|string|max:20',
+            'delivery_address' => 'required|string|max:255',
+            'payment_method' => 'required|string|in:contanti,pos',
         ]);
 
-        // Rimuoviamo gli oggetti dal carrello dopo aver confermato l'ordine
+        // Recupera il carrello dalla sessione
+        $cart = session('cart', []);
+
+        // Calcola il totale dell'ordine
+        $delivery_fee = 2.00; // Costo fisso della consegna
+        $total = collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']) + $delivery_fee;
+
+
+        // Salva l'ordine nel database
+        $order = Order::create([
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'delivery_address' => $request->delivery_address,
+            'delivery_time' => $request->delivery_time,
+            'payment_method' => $request->payment_method,
+            'details' => json_encode(array_values($cart), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            'total' => $total,
+        ]);
+
+        // Salva i dettagli nella sessione per la pagina di conferma
+        session()->put('order_details', $order->toArray());
+
+        // Svuota il carrello dopo aver confermato l'ordine
         session()->forget('cart');
 
+        // Reindirizza alla pagina di conferma
         return redirect()->route('checkout.success');
     }
 
@@ -47,6 +59,12 @@ class CheckoutController extends Controller
     {
         // Recuperiamo i dettagli dell'ordine dalla sessione
         $orderDetails = session('order_details');
-        return view('checkout.success', ['orderDetails' => $orderDetails]);
+
+        // Se la sessione è vuota, evita errori
+        if (!$orderDetails) {
+            return redirect()->route('checkout.index')->with('error', 'Nessun ordine trovato.');
+        }
+
+        return view('checkout.success', compact('orderDetails'));
     }
 }
