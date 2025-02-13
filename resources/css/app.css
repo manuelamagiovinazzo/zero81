@@ -1,3 +1,106 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* 🌙 Dark Theme per la Pizzeria */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212;  /* Sfondo scuro */
+    color: #ffffff;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* 📦 Contenitore principale */
+.container {
+    width: 85%;
+    max-width: 1100px;
+    margin: auto;
+    background: #1e1e1e; /* Grigio scuro */
+    padding: 20px;
+    box-shadow: 0px 0px 15px rgba(255, 69, 0, 0.5);
+    border-radius: 10px;
+}
+
+/* 🍕 Titolo */
+h1 {
+    color: #ff4500; /* Rosso fuoco - Richiama il forno della pizza */
+    font-size: 32px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* 🏷️ Stile per la tabella */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #252525;
+    color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 🏆 Intestazioni della tabella */
+th {
+    background-color: #ff4500; /* Rosso fuoco */
+    color: white;
+    padding: 12px;
+    font-size: 18px;
+}
+
+/* 📌 Celle della tabella */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+}
+
+/* 🌓 Effetto zebra */
+tr:nth-child(even) {
+    background-color: #1a1a1a; /* Sfondo leggermente più chiaro */
+}
+
+/* 🔘 Pulsanti */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 8px;
+    background-color: #ff4500;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+    border: 2px solid transparent;
+}
+
+.button:hover {
+    background-color: #d03a00;
+    border: 2px solid white;
+    transform: scale(1.05);
+}
+
+/* 🎭 Effetto lucido sui pulsanti */
+.button:active {
+    background-color: #b82e00;
+    transform: scale(0.98);
+}
+
+/* 🍽️ Icone per i pulsanti (se vuoi aggiungerle in HTML) */
+.button i {
+    margin-right: 8px;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    .button {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+}

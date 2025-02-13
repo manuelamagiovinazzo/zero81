@@ -1,64 +1,86 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\MenusController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\WhereToFindUsController;
-use App\Models\Menus;
+use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Admin\ReservationAdminController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\OrderAdminController;
 
-
-Route::get('/admin/orders', [OrderController::class, 'index'])->name('admin.orders')->middleware('auth');
-// Home route (pagina principale) - accessibile senza login
+// =========================
+// ROTTE PUBBLICHE (ACCESSIBILI SENZA LOGIN)
+// =========================
 Route::get('/', function () {
-    return view('welcome'); // Home page visibile senza login
+    return view('welcome');
 });
 
-// Rotte per il menu - accessibili senza login
 Route::get('/menus', [MenusController::class, 'index'])->name('menus.index');
-
-// Rotte per l'ordine - accessibili senza login
 Route::get('/order', function () {
-    return view('order'); // Pagina per ordinare, accessibile senza login
+    return view('order');
 });
+
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 Route::put('/orders/{order}', [OrderController::class, 'update'])->name('orders.update');
 
-// **Rotte per l'area admin - generalmente richiede login**
-// Mostra il form di login quando accedi con GET
-Route::get('/admin/login', [LoginController::class, 'showLoginForm'])->name('admin.login');
+Route::get('/contacts', [ContactController::class, 'index'])->name('contacts');
+Route::get('/where-to-find-us', [WhereToFindUsController::class, 'index'])->name('where.to.find.us');
 
-// Gestisce il login quando invii il form con POST
-Route::post('/admin/login', [LoginController::class, 'login'])->name('admin.login.post');
-
-// Gestisce il logout con POST
-Route::post('/admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
-
-
-
-// Rotte di autenticazione, incluse login, registrazione, etc.
-Auth::routes(); // Questa linea include tutte le rotte di autenticazione predefinite (login, register, etc.)
-
-// Rotta di home (solitamente visibile solo per utenti autenticati)
-Route::get('/home', [HomeController::class, 'index'])->name('home')->middleware('auth'); // Solo per utenti autenticati
-
-// Rotte per il carrello
-Route::post('/cart/add/{pizzaId}', [CartController::class, 'addToCart'])->name('cart.add'); // Modificato a POST
+// =========================
+// ROTTE PER IL CARRELLO E CHECKOUT
+// =========================
+Route::post('/cart/add/{pizzaId}', [CartController::class, 'addToCart'])->name('cart.add');
 Route::get('/cart', [CartController::class, 'viewCart'])->name('cart.index');
+Route::get('/cart/remove/{menuId}', [CartController::class, 'removeFromCart'])->name('cart.remove');
 
-// Rotte per il checkout
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout/confirm', [CheckoutController::class, 'confirmOrder'])->name('checkout.confirm');
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
 
-// Rotta per rimuovere una pizza dal carrello
-Route::get('/cart/remove/{menuId}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+// =========================
+// ROTTE PER PRENOTAZIONI
+// =========================
+Route::get('/prenotazione', [ReservationController::class, 'index'])->name('reservations.create');
+Route::post('/prenotazione', [ReservationController::class, 'store'])->name('reservations.store');
 
-// **Nuove rotte per Contatti e Dove Trovarci**
-Route::get('/contacts', [ContactController::class, 'index'])->name('contacts'); // Pagina per i contatti
-Route::get('/where-to-find-us', [WhereToFindUsController::class, 'index'])->name('where.to.find.us'); // Pagina per dove trovarci
+// =========================
+// AUTENTICAZIONE UTENTI NORMALI
+// =========================
+Auth::routes();
+Route::get('/home', [HomeController::class, 'index'])->name('home')->middleware('auth');
+
+// =========================
+// AUTENTICAZIONE ADMIN
+// =========================
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout'); // metodo POST per logout
+
+// =========================
+// REDIRECT POST LOGIN
+// =========================
+Route::get('/redirect-after-login', function () {
+    return Auth::user()->is_admin ? redirect()->route('admin.dashboard') : redirect()->route('home');
+})->name('redirect-after-login');
+
+// =========================
+// ROTTE ADMIN (Protette con Middleware)
+// =========================
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+
+    // Prenotazioni admin
+    Route::get('/admin/reservations', [ReservationAdminController::class, 'index'])->name('admin.reservations.index');
+
+    // Ordini admin
+    Route::get('/admin/orders', [OrderAdminController::class, 'index'])->name('admin.orders.index');
+    Route::get('/admin/orders/{id}', [OrderAdminController::class, 'show'])->name('admin.orders.show');
+    Route::post('/admin/orders/{id}/update-status', [OrderAdminController::class, 'updateStatus'])->name('admin.orders.updateStatus');
+    Route::delete('/admin/orders/{id}', [OrderAdminController::class, 'destroy'])->name('admin.orders.destroy');
+});

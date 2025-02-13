@@ -264,6 +264,7 @@
             <a href="{{ url('/menus') }}">Ordina Ora</a>
             <a href="{{ url('/contacts') }}">Contatti</a>
             <a href="{{ url('/where-to-find-us') }}">Dove Trovarci</a>
+            <a href="{{ url('/prenotazione') }}">Prenota un Tavolo</a>
         </div>
     </div>
     
