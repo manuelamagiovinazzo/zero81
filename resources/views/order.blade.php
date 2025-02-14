@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
+    
     <div class="container my-5">
         <h1 class="text-center">Effettua un Ordine</h1>
         <form action="{{ route('orders.store') }}" method="POST" class="mt-4">

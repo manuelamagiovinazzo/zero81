@@ -9,8 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
 
-        
-    body {
+        body {
             font-family: 'Lexend', sans-serif;
             background-color: #333; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
@@ -116,9 +115,10 @@
             filter: brightness(0) saturate(100%) invert(38%) sepia(77%) saturate(4928%) hue-rotate(358deg) brightness(104%) contrast(103%);
         }
 
+        /* Sezione Centrale */
         .location-box {
             background-color: #555; /* Colore base */
-            border-radius: 10px; /* Angoli arrotondati */
+            border-radius: 20px; /* Angoli arrotondati */
             padding: 20px; /* Spaziatura interna */
             margin: 15px 0; /* Spaziatura esterna */
             color: white; /* Testo bianco */
@@ -130,18 +130,13 @@
         }
 
         .location-box iframe {
-            border-radius: 10px; /* Arrotonda i bordi delle mappe */
+            border-radius: 20px; /* Arrotonda i bordi delle mappe */
         }
 
         iframe {
-            border-radius: 10px; /* Angoli arrotondati per la mappa */
+            border-radius: 20px; /* Angoli arrotondati per la mappa */
             margin-bottom: 50px;
 
-        }
-
-        .carousel-item img {
-            object-fit: cover;
-            height: 400px; /* Altezza fissa per le immagini */
         }
 
         /* Footer */
