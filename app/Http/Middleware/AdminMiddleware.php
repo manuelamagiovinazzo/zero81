@@ -10,11 +10,14 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::check() && Auth::user()->is_admin == 1) {
-            return $next($request);  // Se è admin, prosegue
+        if (Auth::check()) {
+            if (Auth::user()->is_admin == 1) {
+                return $next($request);  // Se è admin, continua
+            } else {
+                return redirect()->route('user.dashboard');  // Se non è admin, reindirizza alla dashboard utente
+            }
         }
-    
-        return redirect('/home');
+
+        return redirect()->route('login');  // Se non è loggato, reindirizza alla pagina di login
     }
 }
-

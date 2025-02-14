@@ -1,8 +1,8 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -20,23 +20,34 @@ class OrderController extends Controller
     // Metodo per creare un nuovo ordine (ricevuto dal form di checkout)
     public function store(Request $request)
     {
-        // Valida i dati inviati dal form (puoi aggiungere altre regole di validazione se necessario)
+        // Verifica se l'utente è autenticato
+        if (auth()->check()) {
+            $userId = auth()->user()->id;
+        } else {
+            // Gestisci il caso in cui l'utente non è autenticato
+            $userId = null; // L'ID dell'utente sarà null per gli utenti non autenticati
+        }
+
+        // Validazione dei dati inviati dal form (puoi aggiungere altre regole di validazione se necessario)
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:255',
+            'email' => 'required|email|exists:users,email',  // Verifica che l'email esista nel DB
             'total' => 'required|numeric', // Calcola o ricevi il totale dal form
             'payment_method' => 'required|string',
             'delivery_address' => 'required|string|max:255',
             'delivery_time' => 'required|string',
         ]);
 
-        \Log::info('Dati ordine ricevuti: ', $validated);
-        
+        // Trova l'utente con l'email fornita
+        $user = User::where('email', $validated['email'])->first();
+
         // Crea un nuovo ordine con i dati inviati dal form
         $order = Order::create([
+            'user_id' => $userId,  // Associa l'ordine all'utente (o a null per gli utenti non autenticati)
             'name' => $validated['name'],
             'phone' => $validated['phone'],
-            'total' => $validated['total'],  // Il totale può essere calcolato sul lato server, per esempio
+            'total' => $validated['total'],  // Il totale può essere calcolato sul lato server
             'payment_method' => $validated['payment_method'],
             'delivery_address' => $validated['delivery_address'],
             'delivery_time' => $validated['delivery_time'],

@@ -247,7 +247,7 @@
                     @php
                         $availableTimeSlots = [];
                         // Connect to the database
-                        $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
+                        $mysqli = new mysqli("localhost", "manuela", "password", "Zero81");
 
                         // Check connection
                         if ($mysqli->connect_error) {
@@ -329,6 +329,12 @@
             <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" placeholder="3456789012" value="{{ old('phone') }}" required>
         </div>
 
+        <!-- Email del cliente -->
+        <div class="mb-3">
+            <label for="email" class="form-label">📧 Email</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" required>
+        </div>
+        
         <!-- Indirizzo di consegna -->
         <div class="mb-3">
             <label for="delivery_address" class="form-label">📍 Indirizzo di Consegna</label>

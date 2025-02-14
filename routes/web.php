@@ -1,4 +1,5 @@
 <?php
+
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\MenusController;
@@ -13,6 +14,13 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Admin\ReservationAdminController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\OrderAdminController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\User\UserController;
+use App\Http\Controllers\UserDashboardController;
+
+Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard')->middleware('auth');
+Route::get('orders/{id}', [OrderController::class, 'show'])->name('orders.show');
+Route::put('orders/{id}', [OrderController::class, 'update'])->name('orders.update');
 
 // =========================
 // ROTTE PUBBLICHE (ACCESSIBILI SENZA LOGIN)
@@ -66,15 +74,16 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout'); // m
 // REDIRECT POST LOGIN
 // =========================
 Route::get('/redirect-after-login', function () {
-    return Auth::user()->is_admin ? redirect()->route('admin.dashboard') : redirect()->route('home');
+    return Auth::user()->is_admin ? redirect()->route('admin.dashboard') : redirect()->route('user.dashboard');
 })->name('redirect-after-login');
 
 // =========================
 // ROTTE ADMIN (Protette con Middleware)
 // =========================
 Route::middleware(['auth'])->group(function () {
-    Route::get('/admin', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
-
+    // Registrazione del middleware 'admin' direttamente nella rotta
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard')->middleware('admin');
+    
     // Prenotazioni admin
     Route::get('/admin/reservations', [ReservationAdminController::class, 'index'])->name('admin.reservations.index');
 
@@ -84,3 +93,15 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/admin/orders/{id}/update-status', [OrderAdminController::class, 'updateStatus'])->name('admin.orders.updateStatus');
     Route::delete('/admin/orders/{id}', [OrderAdminController::class, 'destroy'])->name('admin.orders.destroy');
 });
+
+// Rotta per la dashboard admin
+Route::middleware(['auth'])->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+});
+
+// Rotta per la dashboard utente
+Route::middleware(['auth'])->group(function () {
+    Route::get('/user/dashboard', [UserController::class, 'index'])->name('user.dashboard');
+});
+
+Route::post('/admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
