@@ -5,7 +5,17 @@ use Illuminate\Http\Request;
 use App\Models\Order;
 
 class UserDashboardController extends Controller
-{
+{   
+    
+    public function showOrderHistory()
+    {
+        // Recupera gli ordini dell'utente autenticato
+        $orders = auth()->user()->orders; // Assumendo che l'utente abbia una relazione 'orders' con il modello Order
+    
+        return view('order_history', compact('orders'));
+    }
+    
+
     public function index()
     {
         // Recupera l'utente loggato
