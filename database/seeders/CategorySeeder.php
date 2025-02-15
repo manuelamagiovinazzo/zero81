@@ -16,6 +16,7 @@ class CategorySeeder extends Seeder
             ['name' => 'Pizze Speciali'],
             ['name' => 'Antipasti'],
             ['name' => 'Panuozzi'],
+            ['name' => 'Bevande'],
         ]);
     }
 }
