@@ -1,0 +1,48 @@
+/* Footer */
+footer {
+    background-color: #000000;
+    color: #FFFFFF;
+    padding: 40px 0;
+}
+
+.footer-section {
+    margin-bottom: 20px;
+}
+
+.footer-section img {
+    max-width: 100px;
+    margin-bottom: 20px;
+}
+
+.slogan {
+    font-family: Lexend;
+}
+
+.social-icons a {
+    display: block;
+    margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 24px;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.seguici-social {
+    font-family: Lexend;
+}
+
+.social-icons a:hover {
+    filter: brightness(0) saturate(100%) invert(38%) sepia(77%) saturate(4928%) hue-rotate(358deg) brightness(104%) contrast(103%);
+}
+
+.footer-links a {
+    color: #FFFFFF;
+    display: block;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: Lexend;
+}
+
+.footer-links a:hover {
+    color: #F52F57;
+}

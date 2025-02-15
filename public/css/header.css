@@ -1,0 +1,121 @@
+/* Header fisso in alto con bordo bianco */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8%;
+    background-color: #000000;
+    border-bottom: 1px solid #FFFFFF; /* Bordo bianco sottile */
+    display: flex;
+    align-items: center;  
+    z-index: 1500;
+}
+
+/* Pulsante hamburger */
+.navbar-toggler {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    right: 40px;
+}
+/* immagine Pulsante hamburger */
+.navbar-toggler img {
+    filter: invert(1) hue-rotate(180deg);
+    height: 50px;
+    width: 50px;
+}
+
+.navbar-toggler img:hover {
+    filter: brightness(0) saturate(100%) invert(38%) sepia(77%) saturate(4928%) hue-rotate(358deg) brightness(104%) contrast(103%);
+}
+
+/* Sfondo grigio scuro */
+.offcanvas {
+    background-color: #333333; 
+    color: #FFFFFF;
+}
+
+.offcanvas a {
+    text-transform: uppercase;
+    font-family: Lexend;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #FFFFFF;
+    text-decoration: none;
+    margin: 15px 0;
+    display: block;
+}
+
+.offcanvas a:hover {
+    color: #F52F57; /* Colore rosso */
+}
+
+
+.navbar {
+    width: 100%;
+}
+
+.navbar-nav .nav-link {
+    text-transform: uppercase; /* Scritte in caps lock */
+    font-family: Lexend;
+    font-size: 1.25rem;
+    font-weight: bold; /* Testo in grassetto */
+    color: #FFFFFF !important;
+    transition: color 0.5s ease;
+}
+
+.navbar-brand {
+    position: absolute;
+    left: 100px;
+}
+
+/* Hover rosso sulle voci del menù */
+.navbar-nav .nav-link:hover {
+    color: #F52F57 !important; /* Colore rosso */
+}
+
+/* Stile per il pulsante carrello */
+.profile-icon {
+    position: absolute;
+    top: 63%;
+    right: 110px;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    transition: filter 0.5s ease;
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.button-login {
+    font-family: Lexend;
+    font-size: 20px;    
+    position: absolute;
+    top: 63%;
+    right: 140px;
+    transform: translateY(-50%);
+    border-width: 1px;  /* Bordo sottile bianco */
+    border-color: white;    
+    height: 30px;
+    width: 240px;
+    text-align: center;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    background-color: #777;  /* Sfondo nero */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button-login img {
+    margin-right: 100px; /* Spazio tra l'immagine e il testo */
+    margin-top: -5px;
+    height: 30px;
+    width: 30px;
+}
+
+
+.cart-icon:hover {
+    filter: brightness(0) saturate(100%) invert(38%) sepia(77%) saturate(4928%) hue-rotate(358deg) brightness(104%) contrast(103%);
+}
