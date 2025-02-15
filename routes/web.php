@@ -50,6 +50,7 @@ Route::get('/cart/remove/{menuId}', [CartController::class, 'removeFromCart'])->
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::post('/checkout/confirm', [CheckoutController::class, 'confirmOrder'])->name('checkout.confirm');
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::post('/checkout/update-user-info', [CheckoutController::class, 'updateUserInfo'])->name('checkout.updateUserInfo');
 
 // =========================
 // ROTTE PER PRENOTAZIONI

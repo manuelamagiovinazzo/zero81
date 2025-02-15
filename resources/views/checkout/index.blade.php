@@ -83,7 +83,7 @@
                     @php
                         $availableTimeSlots = [];
                         // Connect to the database
-                        $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
+                        $mysqli = new mysqli("localhost", "huzi", "Ah11974h@1", "Zero81");
 
                         // Check connection
                         if ($mysqli->connect_error) {
@@ -156,25 +156,45 @@
         <!-- Nome del cliente -->
         <div class="mb-3">
             <label for="name" class="form-label">Nome e Cognome</label>
-            <input type="text" class="form-control" id="name" name="name" placeholder="Mario Rossi" value="{{ old('name') }}" required>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Mario Rossi" 
+                value="{{ old('name', $userData['name'] ?? '') }}" required>
         </div>
 
         <!-- Numero di telefono -->
         <div class="mb-3">
             <label for="phone" class="form-label">📞 Telefono</label>
-            <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" placeholder="3456789012" value="{{ old('phone') }}" required>
+            <div class="input-group">
+                <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" 
+                    placeholder="3456789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
+                <button class="btn btn-outline-secondary edit-field" type="button" data-field="phone">
+                    <i class="fas fa-edit"></i> Modifica
+                </button>
+            </div>
+            <div class="invalid-feedback">
+                Inserisci un numero di telefono valido
+            </div>
         </div>
 
         <!-- Email del cliente -->
         <div class="mb-3">
             <label for="email" class="form-label">📧 Email</label>
-            <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" required>
+            <input type="email" class="form-control" id="email" name="email" 
+                placeholder="email@example.com" value="{{ old('email', $userData['email'] ?? '') }}" required>
         </div>
-        
+
         <!-- Indirizzo di consegna -->
         <div class="mb-3">
             <label for="delivery_address" class="form-label">📍 Indirizzo di Consegna</label>
-            <input type="text" class="form-control" id="delivery_address" name="delivery_address" placeholder="Via Roma, 10, Napoli" value="{{ old('delivery_address') }}" required>
+            <div class="input-group">
+                <input type="text" class="form-control" id="delivery_address" name="delivery_address" 
+                    placeholder="Via Roma, 10, Napoli" value="{{ old('delivery_address', $userData['delivery_address'] ?? '') }}" required>
+                <button class="btn btn-outline-secondary edit-field" type="button" data-field="delivery_address">
+                    <i class="fas fa-edit"></i> Modifica
+                </button>
+            </div>
+            <div class="invalid-feedback">
+                Inserisci un indirizzo di consegna valido
+            </div>
         </div>
 
         <h4>💳 Metodo di Pagamento:</h4>
@@ -194,6 +214,77 @@
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Gestione della modifica inline dei campi
+    const editButtons = document.querySelectorAll('.edit-field');
+    
+    editButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const field = this.dataset.field;
+            const input = document.getElementById(field);
+            const originalValue = input.value;
+            
+            // Abilita l'input per la modifica
+            input.removeAttribute('readonly');
+            input.focus();
+            
+            // Cambia il testo del pulsante
+            this.innerHTML = '<i class="fas fa-save"></i> Salva';
+            
+            // Cambia l'handler del click per salvare
+            this.onclick = function() {
+                saveField(field, input.value, originalValue, this);
+            };
+        });
+    });
+    
+    function saveField(field, value, originalValue, button) {
+        // Mostra un indicatore di caricamento
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        button.disabled = true;
+        
+        fetch('{{ route('checkout.updateUserInfo') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify({
+                field: field,
+                value: value
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Aggiorna l'UI per mostrare il successo
+                button.innerHTML = '<i class="fas fa-check"></i> Salvato';
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-edit"></i> Modifica';
+                }, 2000);
+                
+                // Rendi l'input di nuovo readonly
+                document.getElementById(field).setAttribute('readonly', 'readonly');
+            } else {
+                // Gestisci l'errore
+                alert('Errore durante il salvataggio: ' + data.error);
+                document.getElementById(field).value = originalValue;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Errore durante il salvataggio');
+            document.getElementById(field).value = originalValue;
+        })
+        .finally(() => {
+            button.disabled = false;
+        });
+    }
+});
+</script>
+
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const timeSlotLabels = document.querySelectorAll('.time-slot-label');

@@ -10,17 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up()
-{
-    Schema::table('orders', function (Blueprint $table) {
-        $table->integer('user_id')->nullable()->change();
-    });
-}
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->bigInteger('user_id')->nullable()->change();
+        });
+    }
 
-public function down()
-{
-    Schema::table('orders', function (Blueprint $table) {
-        $table->integer('user_id')->nullable(false)->change();
-    });
-}
-
+    public function down()
+    {
+        Schema::table('orders', function (Blueprint $table) {
+            $table->bigInteger('user_id')->nullable(false)->change();
+        });
+    }
 };
