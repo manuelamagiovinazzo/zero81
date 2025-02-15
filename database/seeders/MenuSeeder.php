@@ -51,6 +51,19 @@ class MenuSeeder extends Seeder
             ['name' => 'Frittatina Speciale - 1pz', 'description' => 'Specialità', 'price' => 3.00, 'category_id' => 4],
             ['name' => 'Crocchè', 'description' => 'Patata Schiacciata, Provola Affumicata, Pepe, Prezzemolo', 'price' => 2.50, 'category_id' => 4],
             ['name' => 'Crocchè Speciale - 1pz', 'description' => 'Specialità', 'price' => 3.00, 'category_id' => 4],
+
+            //Bevande
+            ['name' => 'Acqua - Naturale', 'description' => '1L', 'price' => 2.00, 'category_id' => 5],
+            ['name' => 'Acqua - Frizzante', 'description' => '1L', 'price' => 2.00, 'category_id' => 5],
+            ['name' => 'Pepsi', 'description' => '0,33CL', 'price' => 2.50, 'category_id' => 5],
+            ['name' => 'Pepsi MAX', 'description' => '0,33CL', 'price' => 2.50, 'category_id' => 5],
+            ['name' => 'Mirinda', 'description' => '0,33CL', 'price' => 2.50, 'category_id' => 5],
+            ['name' => 'Slem', 'description' => '0,33CL', 'price' => 2.50, 'category_id' => 5],
+            ['name' => 'Seven Up', 'description' => '0,33CL', 'price' => 2.50, 'category_id' => 5],
+            ['name' => 'Birra alla Spina', 'description' => 'Piccola', 'price' => 3.50, 'category_id' => 5],
+            ['name' => 'Birra alla Spina', 'description' => 'Media', 'price' => 5.50, 'category_id' => 5],
+            ['name' => 'Ichnusa - Non filtrata', 'description' => '0,50CL', 'price' => 4.50, 'category_id' => 5],
+            ['name' => 'Moretti', 'description' => '0,66CL', 'price' => 3.50, 'category_id' => 5],
         ]);
     }
 }
