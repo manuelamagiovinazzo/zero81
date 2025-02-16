@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="/css/app.css">
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
     <style>
      
@@ -24,9 +25,12 @@
             padding-top: 5%; /* Add padding to avoid header overlap */
         }
 
-        h1 {
+        .text-center {
             font-size: 5rem;
             font-family: Sour Gummy;
+            border-bottom: 1px solid;
+            margin-top: -20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
         }
 
         .container {
@@ -144,46 +148,59 @@
         }
 
         .floating-cart-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            background-color: #fff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.3s ease;
-        }
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
 
-        .cart-image {
-            width: 80px;
-            height: 80px;
-        }
+.cart-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none; /* Remove underline from link */
+    position: relative; /* Needed for absolute positioning of cart-count */
+}
 
-        .cart-count {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            top: 2px;
-            right: 2px;
-            background-color: red;
-            color: white;
-            border-radius: 50px;
-            padding: 5px;
-            font-size: 30px;
-            font-weight: bold;
-        }
+.cart-image {
+    width: 80px;
+    height: 80px;
+}
+
+.cart-count {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: 2px;
+    right: 2px;
+    background-color: red;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1; /* Ensure the text is centered */
+}
+
     </style>
 </head>
 <body>
 
     @include('/header_footer/header')
+    @include('header_footer/back_button')
 
     <div class="container my-5">
-    <h1 class="text-center">IL NOSTRO MENÙ</h1>
+    <h1 class="text-center">📋IL NOSTRO MENÙ</h1>
 
     <!-- Categories Bar -->
     <nav class="categories-bar">
@@ -227,10 +244,13 @@
         @endforeach
     </div>
 
-    <div class="floating-cart-button" onlick="addItemToCart()">
+    <div class="floating-cart-button">
+    <a href="/cart" class="cart-link">
         <img src="{{ asset('img/logo-carrello.svg') }}" alt="Cart" class="cart-image">
-    <span class="cart-count">{{ count(session('cart', [])) }}</span>
-  </div>
+        <span class="cart-count">{{ count(session('cart', [])) }}</span>
+    </a>
+    </div>
+
 
   @include('/header_footer/footer')
 

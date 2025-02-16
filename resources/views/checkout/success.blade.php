@@ -10,12 +10,12 @@
     <style>
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333;
+            background: linear-gradient(to right, #333, #111);  
             color: #fff;
-            min-height: 100vh;
+            max-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-top: 5%;
+            padding-top: 1%;
             padding-bottom: 5%;
         }
 
@@ -97,10 +97,11 @@
         }
 
         h1 {
-            font-size: 60px;
+            font-size: 4rem;
             font-weight: bold;
-            color: #90EE90;
+            color:rgb(16, 172, 16);
             font-family: Sour Gummy;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
         }
 
         .text-center-small { 
@@ -132,7 +133,7 @@
             background-color: #A20021;
             border: none;
             border-radius: 10px;
-            font-size: 24px;
+            font-size: 2rem;
             padding: 15px 30px;
             margin-top: 20px;
             transition: background-color 0.3s ease;
@@ -170,10 +171,10 @@
             </p>
             <img src="{{ asset('img/ordine-successo.png') }}" alt="Logo Successo" class="order-success-logo">
             <p class="text-center-important">
-                Verrà consegnato entro le <strong>{{ $orderDetails['delivery_time'] ?? 'orario non disponibile' }}</strong>
+            🕒 Verrà consegnato entro le <strong>{{ $orderDetails['delivery_time'] ?? 'orario non disponibile' }}</strong>
             </p>
             <p class="text-center-semi-important">
-                Al momento della consegna verrai contattato al numero:
+            📲 Al momento della consegna verrai contattato al numero:
             </p>
 
             <p class="text-center-semi-important" style="font-weight: bold; font-size: 35px">

@@ -6,13 +6,15 @@
     <title>Checkout</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/header.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
     
     <style>
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333;
+            background: linear-gradient(to right, #333, #111);  
             color: #fff;
             margin-top: 100px;
             margin: 0;
@@ -20,18 +22,45 @@
             overflow-x: hidden; /* Rimuove lo scroll orizzontale */
         }
 
+        .text-center {
+            font-family: Sour Gummy;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
+            font-size: 5rem;
+            border-bottom: 1px solid;
+        }
+
+        .section {
+            padding-bottom: 50px; /* Adds 20px padding to the top and bottom of each section */
+        }
+
+        .time-slot-label {
+            width: 100px; /* Adjust width to ensure uniform size */
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: #A20021;
+            border-color: #A20021;
+            color: white;
+        }
+
+        .mb-3 {
+            font-size: 1rem;
+        }
+
         .form-control {
             background-color: #555;
-            color: #fff;
+            color: white;
             border: 1px solid #ddd;
             padding: 10px;
             border-radius: 5px;
         }
+
         .btn-success {
             display: block;
             width: 100%;
             padding: 15px;
-            font-size: 20px;
+            font-size: 2rem ;
             font-weight: bold;
             text-transform: uppercase;
         }
@@ -54,18 +83,7 @@
 </head>
 <body>
     @include('/header_footer/header')
-    <!-- Offcanvas Menu -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasMenu">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title">Menu</h5>
-            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body">
-            <a href="{{ url('/menus') }}">Ordina Ora</a>
-            <a href="{{ url('/contatti') }}">Contatti</a>
-            <a href="{{ url('/dove-trovarci') }}">Dove Trovarci</a>
-        </div>
-    </div>
+    @include('header_footer/back_button')
 
     <!-- Contenuto Checkout -->
     <div class="container my-5">
@@ -73,130 +91,124 @@
 
     <!-- Form di checkout -->
     <form action="{{ route('checkout.confirm') }}" method="POST" class="mt-4">
-        @csrf
-        @csrf
-        
+    @csrf
+
+    <div class="section">
         <h4>🕒 Seleziona l'orario di consegna:</h4>
-            <div class="mb-3">
-                <label for="delivery_time" class="form-label">Orario</label>
-                <div class="d-flex flex-wrap gap-2" id="time-slot-container">
-                    @php
-                        $availableTimeSlots = [];
-                        // Connect to the database
-                        $mysqli = new mysqli("localhost", "manuela", "password", "Zero81");
+        <div class="mb-3">
+            <div class="d-flex flex-wrap gap-2" id="time-slot-container">
+                @php
+                    $availableTimeSlots = [];
+                    // Connect to the database
+                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
 
-                        // Check connection
-                        if ($mysqli->connect_error) {
-                            die("Connection failed: " . $mysqli->connect_error);
+                    // Check connection
+                    if ($mysqli->connect_error) {
+                        die("Connection failed: " . $mysqli->connect_error);
+                    }
+
+                    // Get the available time slots
+                    $sql = "SELECT delivery_time, COUNT(*) as order_count
+                            FROM orders
+                            WHERE DATE(created_at) = CURDATE()
+                            GROUP BY delivery_time";
+
+                    $result = $mysqli->query($sql);
+
+                    // Initialize all time slots as available
+                    foreach (range(18, 22) as $hour) {
+                        foreach ([0, 30] as $minute) {
+                            $startTime = sprintf("%02d:%02d", $hour, $minute);
+                            $endHour = $hour;
+                            $endMinute = $minute + 30;
+                            if ($endMinute >= 60) {
+                                $endHour += 1; // Roll over to the next hour
+                                $endMinute = 0; // Reset minutes to 00
+                            }
+                            $endTime = sprintf("%02d:%02d", $endHour, $endMinute);
+                            $timeSlot = "$startTime-$endTime";
+                            $availableTimeSlots[$timeSlot] = true;
                         }
+                    }
 
-                        // Get the available time slots
-                        $sql = "SELECT delivery_time, COUNT(*) as order_count
-                                FROM orders
-                                WHERE DATE(created_at) = CURDATE()
-                                GROUP BY delivery_time";
-
-                        $result = $mysqli->query($sql);
-
-                        // Initialize all time slots as available
-                        foreach (range(18, 22) as $hour) {
-                            foreach ([0, 30] as $minute) {
-                                $startTime = sprintf("%02d:%02d", $hour, $minute);
-                                $endHour = $hour;
-                                $endMinute = $minute + 30;
-                                if ($endMinute >= 60) {
-                                    $endHour += 1; // Roll over to the next hour
-                                    $endMinute = 0; // Reset minutes to 00
-                                }
-                                $endTime = sprintf("%02d:%02d", $endHour, $endMinute);
-                                $timeSlot = "$startTime-$endTime";
-                                $availableTimeSlots[$timeSlot] = true;
+                    if ($result->num_rows > 0) {
+                        while($row = $result->fetch_assoc()) {
+                            if ($row['order_count'] >= 4) {
+                                $availableTimeSlots[$row['delivery_time']] = false;
                             }
                         }
+                    }
 
-                        if ($result->num_rows > 0) {
-                            while($row = $result->fetch_assoc()) {
-                                if ($row['order_count'] >= 4) {
-                                    $availableTimeSlots[$row['delivery_time']] = false;
-                                }
+                    // Close the connection
+                    $mysqli->close();
+                @endphp
+
+                @foreach (range(18, 22) as $hour)
+                    @foreach ([0, 30] as $minute)
+                        @php
+                            // Calculate start time
+                            $startTime = sprintf("%02d:%02d", $hour, $minute);
+
+                            // Calculate end time
+                            $endHour = $hour;
+                            $endMinute = $minute + 30;
+                            if ($endMinute >= 60) {
+                                $endHour += 1; // Roll over to the next hour
+                                $endMinute = 0; // Reset minutes to 00
                             }
-                        }
+                            $endTime = sprintf("%02d:%02d", $endHour, $endMinute);
 
-                        // Close the connection
-                        $mysqli->close();
-                    @endphp
-
-                    @foreach (range(18, 22) as $hour)
-                        @foreach ([0, 30] as $minute)
-                            @php
-                                // Calculate start time
-                                $startTime = sprintf("%02d:%02d", $hour, $minute);
-
-                                // Calculate end time
-                                $endHour = $hour;
-                                $endMinute = $minute + 30;
-                                if ($endMinute >= 60) {
-                                    $endHour += 1; // Roll over to the next hour
-                                    $endMinute = 0; // Reset minutes to 00
-                                }
-                                $endTime = sprintf("%02d:%02d", $endHour, $endMinute);
-
-                                // Format the time slot
-                                $timeSlot = "$startTime-$endTime";
-                            @endphp
-                            <input type="radio" class="btn-check" name="delivery_time" id="delivery_time_{{ $timeSlot }}" value="{{ $timeSlot }}" {{ old('delivery_time') == $timeSlot ? 'checked' : '' }} {{ !$availableTimeSlots[$timeSlot] ? 'disabled' : '' }} required>
-                            <label class="btn btn-outline-primary time-slot-label" for="delivery_time_{{ $timeSlot }}">{{ $timeSlot }}{{ !$availableTimeSlots[$timeSlot] ? ' (Non disponibile)' : '' }}</label>
-                        @endforeach
+                            // Format the time slot
+                            $timeSlot = "$startTime-$endTime";
+                        @endphp
+                        <input type="radio" class="btn-check" name="delivery_time" id="delivery_time_{{ $timeSlot }}" value="{{ $timeSlot }}" {{ old('delivery_time') == $timeSlot ? 'checked' : '' }} {{ !$availableTimeSlots[$timeSlot] ? 'disabled' : '' }} required>
+                        <label class="btn btn-outline-primary time-slot-label" for="delivery_time_{{ $timeSlot }}">{{ $timeSlot }}{{ !$availableTimeSlots[$timeSlot] ? ' (Non disponibile)' : '' }}</label>
                     @endforeach
-                </div>
+                @endforeach
             </div>
+        </div>
+    </div>
 
+    <div class="section">
         <h4>👤 Informazioni Personali</h4>
-        
         <!-- Nome del cliente -->
         <div class="mb-3">
             <label for="name" class="form-label">Nome e Cognome</label>
-            <input type="text" class="form-control" id="name" name="name" placeholder="Mario Rossi" 
-                value="{{ old('name', $userData['name'] ?? '') }}" required>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Mario Rossi" value="{{ old('name', $userData['name'] ?? '') }}" required>
         </div>
 
         <!-- Numero di telefono -->
         <div class="mb-3">
             <label for="phone" class="form-label">📞 Telefono</label>
             <div class="input-group">
-                <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" 
-                    placeholder="3456789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
+                <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" placeholder="3456789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
                 <button class="btn btn-outline-secondary edit-field" type="button" data-field="phone">
                     <i class="fas fa-edit"></i> Modifica
                 </button>
             </div>
-            <div class="invalid-feedback">
-                Inserisci un numero di telefono valido
-            </div>
+            <div class="invalid-feedback">Inserisci un numero di telefono valido</div>
         </div>
 
         <!-- Email del cliente -->
         <div class="mb-3">
             <label for="email" class="form-label">📧 Email</label>
-            <input type="email" class="form-control" id="email" name="email" 
-                placeholder="email@example.com" value="{{ old('email', $userData['email'] ?? '') }}" required>
+            <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" value="{{ old('email', $userData['email'] ?? '') }}" required>
         </div>
 
         <!-- Indirizzo di consegna -->
         <div class="mb-3">
             <label for="delivery_address" class="form-label">📍 Indirizzo di Consegna</label>
             <div class="input-group">
-                <input type="text" class="form-control" id="delivery_address" name="delivery_address" 
-                    placeholder="Via Roma, 10, Napoli" value="{{ old('delivery_address', $userData['delivery_address'] ?? '') }}" required>
+                <input type="text" class="form-control" id="delivery_address" name="delivery_address" placeholder="Via Roma, 10, Napoli" value="{{ old('delivery_address', $userData['delivery_address'] ?? '') }}" required>
                 <button class="btn btn-outline-secondary edit-field" type="button" data-field="delivery_address">
                     <i class="fas fa-edit"></i> Modifica
                 </button>
             </div>
-            <div class="invalid-feedback">
-                Inserisci un indirizzo di consegna valido
-            </div>
+            <div class="invalid-feedback">Inserisci un indirizzo di consegna valido</div>
         </div>
+    </div>
 
+    <div class="section">
         <h4>💳 Metodo di Pagamento:</h4>
         <div class="mb-3">
             <label for="payment_method" class="form-label">Metodo di pagamento</label>
@@ -208,7 +220,9 @@
 
         <!-- Bottone di conferma -->
         <button type="submit" class="btn btn-success btn-lg">✅ Conferma Ordine</button>
-    </form>
+    </div>
+</form>
+
 </div>
 @include('/header_footer/footer')
 

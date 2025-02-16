@@ -1,0 +1,11 @@
+    <link rel="stylesheet" href="{{ asset('css/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
+        
+    @include('/header_footer/header')
+    @include('header_footer/back_button')
+    @include('/header_footer/footer')
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    #A20021

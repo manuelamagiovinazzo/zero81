@@ -29,18 +29,6 @@
 
 <body>
     @include('/header_footer/header')
-    
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title" id="offcanvasMenuLabel">Menu</h5>
-            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <a href="{{ url('/menus') }}">Ordina Ora</a>
-            <a href="{{ url('/contacts') }}">Contatti</a>
-            <a href="{{ url('/where-to-find-us') }}">Dove Trovarci</a>
-        </div>
-    </div>
     <div class="container my-5">
         <h1 class="text-center">Contatti</h1>
         <p class="text-center">Per qualsiasi informazione, puoi contattarci tramite:</p>

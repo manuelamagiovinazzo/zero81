@@ -1,0 +1,32 @@
+/* styles.css */
+.button-container {
+    display: flex;
+    justify-content: flex-start; /* Align items to the start (left) */
+    align-items: center;
+    padding-left: 20px; /* Add some padding to the left */
+}
+
+.go-back-button {
+    display: flex;
+    align-items: center; /* Center content vertically */
+    font-size: 16px;
+    color: #fff;
+    background-color: #A20021; /* Use the specified color */
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.go-back-button:hover {
+    background-color: #555; /* Slightly darker color on hover */
+}
+
+.go-back-icon {
+    width: 24px; /* Adjust size as needed */
+    height: 24px; /* Adjust size as needed */
+    margin-right: 10px; /* Space between icon and text */
+    filter: invert(1);
+    margin-left: -8px; /* Adjust as needed to move the icon left */
+}
