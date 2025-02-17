@@ -13,36 +13,18 @@
             background-color: #121212;
             color: white;
             font-family: Arial, sans-serif;
-        }
-
-        .sidebar {
-            width: 250px;
-            background-color: #1e1e1e;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sidebar a {
-            color: white;
-            text-decoration: none;
-            display: block;
-            padding: 10px;
-            margin-bottom: 10px;
-            background: #ff4500;
-            text-align: center;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .sidebar a:hover {
-            background: #d03a00;
+            justify-content: center; /* Centra il contenuto orizzontalmente */
+            align-items: center; /* Centra il contenuto verticalmente */
         }
 
         .content {
-            flex: 1;
-            padding: 20px;
+            width: 100%; /* Rende il contenuto più largo */
+            max-width: 900px; /* Imposta una larghezza massima per non allargare troppo */
+            padding: 30px;
+            background-color: #222;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
         }
 
         .logout {
@@ -56,21 +38,12 @@
     </style>
 </head>
 <body>
-    <div class="sidebar">
-        <h2>Admin Panel</h2>
-        <a href="{{ url('/admin') }}">Dashboard</a>
-        <a href="{{ url('/admin/reservations') }}">Gestione Prenotazioni</a> <!-- 🔥 Aggiunto -->
-        <a href="{{ url('/admin/orders') }}">Gestione Ordini</a>
+    <!-- Sidebar rimossa -->
 
-        <!-- Form di logout con metodo POST -->
-        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-            @csrf
-            <button type="submit" class="btn btn-danger logout">Logout</button>
-        </form>
-    </div>
-
+    <!-- Contenuto principale -->
     <div class="content">
         @yield('content')
     </div>
 </body>
 </html>
+
