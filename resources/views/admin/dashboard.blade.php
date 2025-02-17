@@ -90,9 +90,6 @@
         <a href="{{ url('/admin/reservations') }}" class="action-btn btn-warning">📅 Gestione Prenotazioni</a>
     </div>
 
-    <!-- Pulsante Logout -->
-    <div class="mt-4">
-        <a href="{{ url('/logout') }}" class="logout-btn">Logout</a>
-    </div>
+    
 </div>
 @endsection

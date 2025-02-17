@@ -38,11 +38,15 @@
     </style>
 </head>
 <body>
-    <!-- Sidebar rimossa -->
-
     <!-- Contenuto principale -->
     <div class="content">
         @yield('content')
+
+        <!-- Form di logout -->
+        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            @csrf
+            <button type="submit" class="btn btn-danger logout">Logout</button>
+        </form>
     </div>
 </body>
 </html>

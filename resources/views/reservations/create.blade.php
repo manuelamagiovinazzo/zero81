@@ -10,8 +10,10 @@
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
     <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
+    <!-- Aggiungi il CSS di flatpickr -->
+    <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
+    
     <style>
-
         body {
             font-family: 'Lexend', sans-serif;
             background-color: #333; /* Sfondo scuro */
@@ -31,7 +33,6 @@
             margin-top: -20px;
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
         }
-
     </style>
 </head>
 <body>
@@ -60,7 +61,8 @@
 
             <div class="mb-3">
                 <label for="reservation_time" class="form-label">🕒 Data e Ora</label>
-                <input type="datetime-local" name="reservation_time" class="form-control" required>
+                <!-- Campo per selezionare data e ora -->
+                <input type="text" name="reservation_time" id="reservation_time" class="form-control" placeholder="Seleziona data e ora" required>
             </div>
 
             <div class="mb-3">
@@ -77,6 +79,21 @@
         </form>
     </div>
     @include('/header_footer/footer')
+
+    <!-- Aggiungi il JS di flatpickr -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script>
+        // Inizializza flatpickr per il campo di selezione data e ora
+        flatpickr("#reservation_time", {
+            enableTime: true,
+            dateFormat: "Y-m-d H:i", 
+            time_24hr: true,
+            minDate: "today",
+            minuteIncrement: 15,
+        });
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
