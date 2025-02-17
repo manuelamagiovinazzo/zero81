@@ -30,6 +30,8 @@ Route::get('/', function () {
 });
 
 Route::get('/menus', [MenusController::class, 'index'])->name('menus.index');
+Route::get('/menus/search', [MenusController::class, 'search'])->name('menus.search'); // Rotta AJAX per la ricerca
+
 Route::get('/order', function () {
     return view('order');
 });
