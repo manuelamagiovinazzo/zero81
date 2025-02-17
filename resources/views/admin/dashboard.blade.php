@@ -43,7 +43,7 @@
         color: white;
         border-radius: 8px;
         transition: 0.3s;
-        margin: 20px 0; /* Distanza maggiore tra i pulsanti */
+        margin: 20px 0;
         display: block;
     }
 
@@ -78,10 +78,10 @@
 
 <div class="dashboard-container">
     <!-- Aggiungi l'icona dell'admin -->
-    <img src="{{ asset('img/adminiconprova.jpeg') }}" alt="Admin Icon" class="admin-icon">
+    <img src="{{ asset('img/' . (Auth::user()->email == 'manuelama.giovinazzo@edu.unife.it' ? 'manu.jpeg' : (Auth::user()->email == 'giovanni.zerlotin@edu.unife.it' ? 'gio.jpeg' : (Auth::user()->email == 'huzaifa.ahmed@edu.unife.it' ? 'uzi.jpeg' : 'riccardo.jpeg')))) }}" alt="Admin Icon" class="admin-icon">
 
     <!-- Testo di benvenuto con font e colore personalizzato -->
-    <h1 class="welcome-text">Benvenuto nell'Area Admin 🍕</h1>
+    <h1 class="welcome-text">Benvenuto nell'Area Admin, {{ Auth::user()->name }} 🍕</h1>
     <p class="lead">Gestisci gli ordini e le prenotazioni ricevute dagli utenti.</p>
 
     <!-- Pulsanti per le azioni principali con distanziamento maggiore -->
@@ -89,7 +89,5 @@
         <a href="{{ url('/admin/orders') }}" class="action-btn btn-primary">📦 Gestione Ordini</a>
         <a href="{{ url('/admin/reservations') }}" class="action-btn btn-warning">📅 Gestione Prenotazioni</a>
     </div>
-
-    
 </div>
 @endsection
