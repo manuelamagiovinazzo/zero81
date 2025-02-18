@@ -13,15 +13,11 @@
     <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
     <style>
-     
+
         body {
             font-family: 'Lexend', sans-serif;
             background-color: #222; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
-            margin: 0;
-            min-height: 100vh; /* Ensure body takes at least the full viewport height */
-            display: flex;
-            flex-direction: column; /* Stack header, content, and footer vertically */
             padding-top: 5%; /* Add padding to avoid header overlap */
         }
 
@@ -46,6 +42,11 @@
         .category-section {
             width: 100%;
             margin-bottom: 40px;
+        }
+
+        .search-container {
+            display: flex; /* Use flexbox for layout */
+            gap: 20px; /* Adjust the space between items */
         }
 
         .menu-items {
@@ -148,49 +149,54 @@
         }
 
         .floating-cart-button {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: #fff;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: transform 0.3s ease;
-}
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
 
-.cart-link {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none; /* Remove underline from link */
-    position: relative; /* Needed for absolute positioning of cart-count */
-}
+        .cart-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none; /* Remove underline from link */
+            position: relative; /* Needed for absolute positioning of cart-count */
+        }
 
-.cart-image {
-    width: 80px;
-    height: 80px;
-}
+        .cart-image {
+            width: 80px;
+            height: 80px;
+        }
 
-.cart-count {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-    top: 2px;
-    right: 2px;
-    background-color: red;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 16px;
-    font-weight: bold;
-    line-height: 1; /* Ensure the text is centered */
-}
+        .cart-count {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            top: 2px;
+            right: 2px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1; /* Ensure the text is centered */
+        }
+
+        .allergeni {
+            font-size: 1rem;
+            font-style: italic;
+        }
 
     </style>
 </head>
@@ -201,7 +207,10 @@
 
     <div class="container my-5">
     <h1 class="text-center">IL NOSTRO MENÙ</h1>
-
+    <div class="search-container">
+        <p>🔎</p>
+            <input type="text" id="search-input" class="search-input" placeholder="Cerca una pizza..." onkeyup="searchMenu()">
+        </div>
     <!-- Categories Bar -->
     <nav class="categories-bar">
         <ul class="categories-bar-nav">
@@ -231,7 +240,7 @@
                         <div class="menu-card">
                             <img src="{{ asset('img/hero-2.jpg') }}" alt="{{ $item->name }}" class="menu-photo">
                             <h5 class="item-name"> {{ $item->name }}</h5>
-                            <pclass="item-description">{{ $item->description }}</p>
+                            <p class="item-description">{{ $item->description }}</p> <!-- Fixed typo here -->
                             <p class="item-price"> €{{ number_format($item->price, 2) }}</p>
                             <form action="{{ route('cart.add', $item->id) }}" method="POST">
                                 @csrf
@@ -243,6 +252,9 @@
             </div>
         @endforeach
     </div>
+    <p class="allergeni">**Attenzione: Alcuni dei nostri piatti possono contenere allergeni come frutta a guscio, latticini, glutine, crostacei 
+        e altri ingredienti. Se hai esigenze dietetiche particolari o allergie alimentari, ti preghiamo di informare il nostro staff prima di effettuare 
+        l'ordine. Faremo del nostro meglio per soddisfare le tue necessità e garantire un'esperienza sicura e piacevole.</p>
 
     <div class="floating-cart-button">
     <a href="/cart" class="cart-link">
@@ -250,9 +262,6 @@
         <span class="cart-count">{{ count(session('cart', [])) }}</span>
     </a>
     </div>
-
-
-  @include('/header_footer/footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -282,6 +291,32 @@
             // Show all categories by default
             document.querySelector('[data-category="all"]').click();
         });
+    </script>
+    <script>
+        function searchMenu() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const categories = document.querySelectorAll('.category-section');
+
+            categories.forEach(category => {
+                const menuItems = category.querySelectorAll('.menu-card');
+                let categoryHasMatches = false;
+
+                menuItems.forEach(item => {
+                    const itemName = item.querySelector('.item-name').textContent.toLowerCase();
+                    const itemDescription = item.querySelector('.item-description').textContent.toLowerCase();
+
+                    if (itemName.includes(query) || itemDescription.includes(query)) {
+                        item.style.display = 'block';
+                        categoryHasMatches = true;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Nascondi la categoria se non ci sono piatti che corrispondono alla ricerca
+                category.style.display = categoryHasMatches ? 'block' : 'none';
+            });
+        }
     </script>
 </body>
 </html>

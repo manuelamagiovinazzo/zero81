@@ -2,7 +2,7 @@
     <nav class="navbar navbar-dark">
         <div class="container">
             <div class="navbar-content">
-                <a class="navbar-brand" href="#">
+                <a class="navbar-brand" href="{{ url('/') }}">
                     <img src="{{ asset('img/logo.png') }}" alt="Zero81 Logo" style="height: 65px; width: 100px;">
                 </a>
                 <div class="right-buttons">
