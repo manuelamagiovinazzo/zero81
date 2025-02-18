@@ -71,7 +71,7 @@
         }
 
         .btn-custom:hover {
-            background-color: #F52F57; /* Cambia colore al passaggio del mouse */
+            background-color: #28a745; /* Cambia colore al passaggio del mouse */
             color: black;
             transition: background-color 0.5s ease;
         }

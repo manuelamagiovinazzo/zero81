@@ -41,6 +41,7 @@ footer {
     text-transform: uppercase;
     text-decoration: none;
     font-family: Lexend;
+    text-decoration: underline; 
 }
 
 .footer-links a:hover {

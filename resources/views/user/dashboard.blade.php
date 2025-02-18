@@ -1,11 +1,15 @@
 @extends('layouts.app')
+@include('/header_footer/header')
 
 @section('content')
 <!-- Importa il font Sour Gummy -->
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
 <style>
-    /* Contenitore principale */
+    .btn {
+        margin-top: 100px;
+    }
     .dashboard-container {
         background-color: #222;
         color: white;
@@ -40,9 +44,53 @@
         color: red;
     }
 
+    .main-buttons {
+        padding: 20px;
+    }
+
+    .order-button {
+        font-size: 2rem;
+        margin: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+        border-radius: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-family: Lexend;
+        background-color: #A20021;
+        color: white;
+        font-weight: bold;
+    }
+
+    .order-button:hover {
+        background-color: #F52F57; /* Cambia colore al passaggio del mouse */
+        color: black;
+        transition: background-color 0.5s ease;
+    }
+
+    .fidelity-card-button {
+        font-size: 2rem;
+        margin: 10px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-radius: 10px;
+        font-family: Lexend;
+        background-color:rgb(224, 115, 13);
+        color: white;
+        font-weight: bold;
+    }
+
+    .fidelity-card-button:hover {
+        background-color: #E7964A; /* Cambia colore al passaggio del mouse */
+        color: black;
+        transition: background-color 0.5s ease;
+    }
+
     /* Titolo per "Storico Ordini" con font Sour Gummy */
     .order-history-title {
-        font-family: 'Sour Gummy', sans-serif;
+        font-family: Lexend, sans-serif;
         font-size: 26px;
         font-weight: bold;
         color: white;
@@ -54,6 +102,7 @@
         width: 100%;
         border-collapse: collapse;
         margin-top: 20px;
+        text-align: left;
     }
 
     .order-table th, .order-table td {
@@ -63,6 +112,7 @@
 
     .order-table th {
         background-color: rgba(255, 255, 255, 0.2);
+        text-align: left;
     }
 
     .order-table tr:nth-child(even) {
@@ -73,6 +123,32 @@
         background-color: rgba(255, 255, 255, 0.2);
         transition: 0.3s;
     }
+
+    /* Separatore tra ordini */
+    .order-separator {
+        height: 10px;
+        background-color: transparent;
+        border-bottom: 2px solid white;
+    }
+
+    /* Stile per il pulsante "Accedi alla tua tessera fedeltà" */
+    .loyalty-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #ffcc00;
+        color: white;
+        font-family: 'Sour Gummy', sans-serif;
+        font-size: 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 20px;
+        transition: background-color 0.3s ease;
+    }
+
+    .loyalty-btn:hover {
+        background-color: #e6b800;
+    }
+
 </style>
 
 <div class="dashboard-container">
@@ -83,8 +159,11 @@
     <h1 class="welcome-text">
         Benvenuto, <span class="username">{{ auth()->user()->name }}</span>
     </h1>
+    <div class=main-buttons> 
+        <a href="{{ url('/menus') }}" class="order-button">Ordina Ora</a>
+        <a href="{{ url('/loyalty-card') }}" class="fidelity-card-button">Fidelity Card</a>
+    </div>
 
-    <!-- Titolo "Storico Ordini" con font Sour Gummy -->
     <h3 class="order-history-title">Storico Ordini</h3>
 
     @if($orders->isEmpty())
@@ -95,23 +174,31 @@
                 <tr>
                     <th>ID Ordine</th>
                     <th>Prodotti</th>
-                    <th>Prezzo</th>
+                    <th>Totale</th>
                     <th>Data</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($orders as $order)
-                    @foreach(json_decode($order->details) as $item)
-                        <tr>
-                            <td>{{ $order->id }}</td>
-                            <td>{{ $item->name }}</td>
-                            <td>€{{ number_format($item->price, 2) }}</td>
-                            <td>{{ \Carbon\Carbon::parse($order->created_at)->format('d-m-Y') }}</td>
-                        </tr>
-                    @endforeach
+                    @php
+                        $items = json_decode($order->details);
+                        $totalPrice = collect($items)->sum('price'); // Somma i prezzi
+                        $productsList = implode('<br>', array_map(fn($item) => e($item->name), $items)); // Unisce i prodotti con un <br>
+                    @endphp
+                    <tr>
+                        <td>{{ $order->id }}</td>
+                        <td>{!! $productsList !!}</td> <!-- Mostra i prodotti su più righe -->
+                        <td>€{{ number_format($totalPrice, 2) }}</td>
+                        <td>{{ \Carbon\Carbon::parse($order->created_at)->format('d-m-Y') }}</td>
+                    </tr>
+                    <tr class="order-separator">
+                        <td colspan="4"></td>
+                    </tr>
                 @endforeach
             </tbody>
         </table>
     @endif
 </div>
 @endsection
+
+

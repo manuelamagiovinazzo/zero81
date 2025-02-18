@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
     <style>
         body {
-            background-color: #2c2c2c;
+            background-color: #222;
             color: #ffffff;
             font-family: 'Lexend', sans-serif;
             min-height: 100vh;

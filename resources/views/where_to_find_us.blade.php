@@ -14,13 +14,13 @@
 
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333; /* Sfondo scuro */
+            background-color: #222; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
             margin: 0;
             min-height: 100vh; /* Ensure body takes at least the full viewport height */
             display: flex;
             flex-direction: column; /* Stack header, content, and footer vertically */
-            margin-top: 40px;
+            margin-top: 100px;
             overflow-x: hidden; /* Rimuove lo scroll orizzontale */
         }
 

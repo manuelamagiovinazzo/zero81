@@ -9,7 +9,6 @@
 
     <style>
         body {
-            background-color: #222; /* Sfondo scuro */
             color: #fff;
             font-family: Lexend, sans-serif;
             display: flex;

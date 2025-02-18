@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\OrderAdminController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\UserDashboardController;
+use App\Http\Controllers\LoyaltyController;
 
 Route::get('/user/dashboard', [UserDashboardController::class, 'index'])->name('user.dashboard')->middleware('auth');
 Route::get('orders/{id}', [OrderController::class, 'show'])->name('orders.show');
@@ -108,3 +109,5 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::post('/admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
+
+Route::get('/loyalty-card', [LoyaltyController::class, 'show'])->name('loyalty.card');

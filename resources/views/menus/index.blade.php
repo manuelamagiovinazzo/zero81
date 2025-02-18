@@ -16,7 +16,7 @@
      
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333; /* Sfondo scuro */
+            background-color: #222; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
             margin: 0;
             min-height: 100vh; /* Ensure body takes at least the full viewport height */
@@ -112,7 +112,7 @@
 
         .categories-bar {
             margin-bottom: 20px;
-            background-color: #333333;
+            background-color: #222;
             padding: 10px 0;
             margin-top: 30px; 
         }
@@ -200,7 +200,7 @@
     @include('header_footer/back_button')
 
     <div class="container my-5">
-    <h1 class="text-center">📋IL NOSTRO MENÙ</h1>
+    <h1 class="text-center">IL NOSTRO MENÙ</h1>
 
     <!-- Categories Bar -->
     <nav class="categories-bar">

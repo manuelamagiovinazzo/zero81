@@ -16,13 +16,13 @@
     <style>
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333; /* Sfondo scuro */
+            background-color: #222; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
             margin: 0;
             min-height: 100vh; /* Ensure body takes at least the full viewport height */
             display: flex;
             flex-direction: column; /* Stack header, content, and footer vertically */
-            padding-top: 5%; /* Add padding to avoid header overlap */
+            padding-top: 100px; /* Add padding to avoid header overlap */
             overflow-x: hidden; /* Rimuove lo scroll orizzontale */
         }
 

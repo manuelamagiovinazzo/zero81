@@ -14,11 +14,9 @@
     <style>
         body {
             font-family: 'Lexend', sans-serif;
-            background: linear-gradient(to right, #333, #111);  
+            background-color: #222;  
             color: #fff;
-            margin-top: 100px;
-            margin: 0;
-            padding-top: 6%;         
+            margin-top: 100px;        
             overflow-x: hidden; /* Rimuove lo scroll orizzontale */
         }
 
@@ -100,7 +98,7 @@
                 @php
                     $availableTimeSlots = [];
                     // Connect to the database
-                    $mysqli = new mysqli("localhost", "manuela", "password", "Zero81");
+                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
 
                     // Check connection
                     if ($mysqli->connect_error) {

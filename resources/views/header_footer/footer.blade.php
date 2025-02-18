@@ -4,7 +4,8 @@
             <!-- Sezione Logo -->
             <div class="col-md-4 footer-section">
                 <img src="{{ asset('img/logo.png') }}" alt="Zero81 Logo">
-                <p class="slogan">La pizzeria Napoletana in provincia di Bologna</p>
+                <p class="slogan">Termini e condizioni</p>
+                <p class="slogan">Informativa sulla privacy</p>
             </div>
 
             <!-- Sezione Social Media -->

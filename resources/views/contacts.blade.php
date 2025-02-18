@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #333; /* Sfondo scuro */
+            background-color: #222; /* Sfondo scuro */
             color: #fff; /* Testo bianco */
             margin: 0;
             min-height: 100vh; /* Ensure body takes at least the full viewport height */

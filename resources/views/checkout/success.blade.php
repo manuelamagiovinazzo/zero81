@@ -10,7 +10,7 @@
     <style>
         body {
             font-family: 'Lexend', sans-serif;
-            background: linear-gradient(to right, #333, #111);  
+            background-color: #222;  
             color: #fff;
             max-height: 100vh;
             display: flex;
@@ -21,7 +21,7 @@
 
         /* Sfondo grigio scuro */
         .offcanvas {
-            background-color: #333333; 
+            background-color: #2; 
             color: #FFFFFF;
         }
 
