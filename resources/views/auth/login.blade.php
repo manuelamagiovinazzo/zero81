@@ -153,7 +153,7 @@
             </form>
 
             <div class="register-link">
-                <p>Non sei registrato? Clicca <a href="#">qui</a>.</p>
+                <p>Non sei registrato? Clicca <a href="{{ route('register') }}">qui</a>.</p>
             </div>
         </div>
     </div>

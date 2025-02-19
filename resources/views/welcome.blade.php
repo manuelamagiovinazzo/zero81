@@ -90,6 +90,28 @@
                 text-align: center;
             }
         }
+
+        .lexend-text {
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    background-color: rgba(255, 255, 255, 0.1); /* Leggera trasparenza */
+    padding: 15px;
+    border-radius: 10px; /* Arrotonda i bordi */
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5); /* Ombra */
+    }
+
+        .carousel-inner {
+    border-radius: 15px; /* Arrotonda gli angoli */
+    overflow: hidden; /* Evita che le immagini escano dai bordi arrotondati */
+    }   
+
+    .carousel-item img {
+    border-radius: 15px; /* Arrotonda le immagini */
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5); /* Aggiunge un'ombra */
+    }
+
+
     </style>
 </head>
 <body>
@@ -110,6 +132,80 @@
     <div class="container content-space">
         <!-- Altri contenuti della pagina -->
     </div>
+
+    <!-- Sezione con carosello e testo -->
+<div class="container mt-5">
+    <div class="row align-items-center">
+        <!-- Colonna con il carosello -->
+        <div class="col-md-6">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{{ asset('img/pizza2.jpg') }}" class="d-block w-100" alt="Pizza 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ asset('img/pizza3.jpg') }}" class="d-block w-100" alt="Pizza 2">
+                    </div>
+                </div>
+                <!-- Pulsanti di navigazione -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+        
+
+        <!-- Colonna con il testo -->
+        <div class="col-md-6">
+            <h2 class="text-uppercase fw-bold lexend-text" style="color: #A20021;">ZERO81 - Dove la cultura e il gusto di Napoli si incontrano</h2>
+            <p class="lead lexend-text">Dal cuore di Napoli a Bologna e Pieve, Zero81 è il punto d'incontro tra musica, tradizione e sapori autentici. Un viaggio che celebra l'anima partenopea attraverso i piatti tipici e le note inconfondibili della nostra terra.</p>
+            <p class="lead lexend-text"> Vieni a vivere un'esperienza unica, tra gusto e passione per la musica. Ti aspettiamo nei nostri locali!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Altro carosello -->
+ <!-- Sezione con carosello e testo -->
+<div class="container mt-5">
+    <div class="row align-items-center">
+        <!-- Colonna con il testo -->
+        <div class="col-md-6">
+            <h2 class="text-uppercase fw-bold lexend-text" style="color: #A20021;">La qualità che nasce dalla tradizione</h2>
+            <p class="lead lexend-text">Da Zero81, utilizziamo solo farine selezionate di grani emiliani, per garantire un impasto perfetto e dal gusto unico. La nostra scelta di grano è accompagnata da germe di grano e prodotti freschi, che insieme ai latticini campani e all'autentico fiordilatte di Agerola, rendono ogni morso un'esperienza di sapori autentici e freschi. Il nostro impasto ad alta idratazione permette una consistenza leggera e digeribile, per una pizza che racconta la passione e la tradizione della nostra terra.</p>
+            <p class="lead lexend-text">Vieni a scoprire il vero gusto della pizza, solo con ingredienti di qualità!</p>
+        </div>
+
+        <!-- Colonna con il carosello -->
+        <div class="col-md-6">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="{{ asset('img/pizza5.jpg') }}" class="d-block w-100" alt="Pizza 5">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="{{ asset('img/pizza6.jpg') }}" class="d-block w-100" alt="Pizza 6">
+                    </div>
+                </div>
+                <!-- Pulsanti di navigazione -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
     @include('/header_footer/footer')
     
