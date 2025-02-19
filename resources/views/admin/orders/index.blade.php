@@ -36,6 +36,12 @@
 <body>
     <div class="container my-5">
         <h1 class="text-center mb-4">📦 Elenco Ordini</h1>
+        
+        <!-- Barra di ricerca -->
+         <form action="{{ route('admin.orders.index') }}" method="GET" class="mb-3 d-flex">
+            <input type="text" name="search" class="form-control me-2" placeholder="Cerca per ID o cliente" value="{{ request('search') }}">
+            <button type="submit" class="btn btn-primary">Cerca</button>
+        </form>
 
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>

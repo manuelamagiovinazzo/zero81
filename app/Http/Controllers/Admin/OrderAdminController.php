@@ -9,11 +9,23 @@ use App\Models\Order;
 class OrderAdminController extends Controller
 {
     /**
-     * Mostra tutti gli ordini nel pannello Admin.
+     * Mostra tutti gli ordini nel pannello Admin con possibilità di ricerca.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $orders = Order::orderBy('created_at', 'desc')->get();
+        $query = Order::query();
+
+        // Se è presente un termine di ricerca, filtra gli ordini
+        if ($request->has('search')) {
+            $search = $request->input('search');
+            $query->where('id', 'like', "%$search%")
+                  ->orWhereHas('user', function ($q) use ($search) {
+                      $q->where('name', 'like', "%$search%");
+                  });
+        }
+
+        $orders = $query->orderBy('created_at', 'desc')->get();
+
         return view('admin.orders.index', compact('orders'));
     }
 
@@ -53,3 +65,4 @@ class OrderAdminController extends Controller
         return redirect()->route('admin.orders.index')->with('success', 'Ordine eliminato con successo!');
     }
 }
+

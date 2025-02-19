@@ -30,9 +30,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/menus', [MenusController::class, 'index'])->name('menus.index');
-Route::get('/menus/search', [MenusController::class, 'search'])->name('menus.search'); // Rotta AJAX per la ricerca
-
 Route::get('/order', function () {
     return view('order');
 });
@@ -111,3 +108,15 @@ Route::middleware(['auth'])->group(function () {
 Route::post('/admin/logout', [LoginController::class, 'logout'])->name('admin.logout');
 
 Route::get('/loyalty-card', [LoyaltyController::class, 'show'])->name('loyalty.card');
+
+// =========================
+// ROTTE PROTETTE (ACCESSIBILI SOLO CON LOGIN)
+// =========================
+Route::middleware(['auth'])->group(function () {
+    Route::get('/menus', [MenusController::class, 'index'])->name('menus.index');
+    Route::get('/menus/search', [MenusController::class, 'search'])->name('menus.search'); // Rotta AJAX per la ricerca
+});
+
+
+//barra di ricerca
+Route::get('/admin/orders/search', [OrderAdminController::class, 'search'])->name('admin.orders.search')->middleware('auth', 'admin');
