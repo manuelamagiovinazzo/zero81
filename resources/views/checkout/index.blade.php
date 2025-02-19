@@ -98,7 +98,7 @@
                 @php
                     $availableTimeSlots = [];
                     // Connect to the database
-                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
+                    $mysqli = new mysqli("localhost", "huzi", "Ah11974h@1", "Zero81");
 
                     // Check connection
                     if ($mysqli->connect_error) {
@@ -227,6 +227,7 @@
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Gestione della modifica inline dei campi
@@ -332,6 +333,34 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addressInput = document.getElementById('delivery_address');
+    if (!addressInput) return;
+
+    // Inizializza l'autocomplete di Google Places
+    const autocomplete = new google.maps.places.Autocomplete(addressInput, {
+        componentRestrictions: { country: 'IT' },
+        fields: ['address_components', 'formatted_address'],
+        types: ['address']
+    });
+    
+    autocomplete.addListener('place_changed', function() {
+        const place = autocomplete.getPlace();
+        if (place.formatted_address) {
+            addressInput.value = place.formatted_address;
+        }
+    });
+    
+    // Previeni l'invio del form durante la selezione
+    addressInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && document.querySelector('.pac-container:visible')) {
+            e.preventDefault();
+        }
+    });
+});
 </script>
 
 </body>
