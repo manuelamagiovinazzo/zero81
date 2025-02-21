@@ -33,10 +33,7 @@ class Order extends Model
     // Indica se il modello utilizza i timestamp
     public $timestamps = true;
 
-    /**
-     * Relazione con l'utente
-     * Un ordine appartiene a un utente.
-     */
+    //
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id'); // 'user_id' è la chiave esterna

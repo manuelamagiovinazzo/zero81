@@ -10,7 +10,7 @@ class LoginController extends Controller
 {
     public function showLoginForm()
     {
-        return view('auth.login');  // Modifica questo percorso in base alla tua vista di login
+        return view('auth.login');  
     }
 
     public function login(Request $request)

@@ -15,7 +15,7 @@ class LoyaltyController extends Controller
 
         // Somma i soldi spesi da quest'utente attraverso gli ordini
         $totalSpent = $user->orders->reduce(function ($carry, $order) {
-            // Decodifica i dettagli dell'ordine (assumendo che siano in formato JSON)
+            // Decodifica i dettagli dell'ordine
             $items = json_decode($order->details);
             
             // Somma i prezzi dei singoli prodotti in ogni ordine
@@ -28,15 +28,11 @@ class LoyaltyController extends Controller
         // Calcola il livello fedeltà in base ai soldi spesi
         $level = $this->calculateLoyaltyLevel($totalSpent);
 
-        // Calcola il bonus a seconda dei soldi spesi
-        $bonus = $this->getBonus($totalSpent);
-
         // Passa le informazioni alla vista
         return view('loyalty-card', [
             'totalSpent' => $totalSpent,
             'progress' => $progress,
             'level' => $level,
-            'bonus' => $bonus,
         ]);
     }
 

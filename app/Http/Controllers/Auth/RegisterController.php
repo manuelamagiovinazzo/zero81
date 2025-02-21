@@ -35,6 +35,6 @@ class RegisterController extends Controller
         // Dopo la registrazione, fai il login dell'utente e redirigi
         auth()->login($user);
 
-        return redirect('/');  // O la route che desideri
+        return redirect('/');  
     }
 }

@@ -11,7 +11,7 @@ class OrderController extends Controller
     public function index()
     {
         // Recupera tutti gli ordini dal database
-        $orders = Order::all(); // Puoi aggiungere una paginazione se necessario
+        $orders = Order::all(); 
 
         // Passa gli ordini alla vista 'admin.orders.index'
         return view('admin.orders.index', compact('orders'));
@@ -24,11 +24,11 @@ class OrderController extends Controller
         if (auth()->check()) {
             $userId = auth()->user()->id;
         } else {
-            // Gestisci il caso in cui l'utente non è autenticato
+            // Caso in cui l'utente non è autenticato
             $userId = null; // L'ID dell'utente sarà null per gli utenti non autenticati
         }
 
-        // Validazione dei dati inviati dal form (puoi aggiungere altre regole di validazione se necessario)
+        // Validazione dei dati inviati dal form
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'phone' => 'required|string|max:255',
@@ -44,16 +44,16 @@ class OrderController extends Controller
 
         // Crea un nuovo ordine con i dati inviati dal form
         $order = Order::create([
-            'user_id' => $userId,  // Associa l'ordine all'utente (o a null per gli utenti non autenticati)
+            'user_id' => $userId,  // Associa l'ordine all'utente
             'name' => $validated['name'],
             'phone' => $validated['phone'],
-            'total' => $validated['total'],  // Il totale può essere calcolato sul lato server
+            'total' => $validated['total'],  
             'payment_method' => $validated['payment_method'],
             'delivery_address' => $validated['delivery_address'],
             'delivery_time' => $validated['delivery_time'],
         ]);
 
-        // Dopo che l'ordine è stato creato, possiamo redirigere l'utente alla pagina di successo
+        // Dopo che l'ordine è stato creato, pagina di successo
         return redirect()->route('admin.orders')->with('success', 'Ordine effettuato con successo!');
     }
 
@@ -67,7 +67,7 @@ class OrderController extends Controller
         return view('admin.orders.show', compact('order'));
     }
 
-    // Metodo per aggiornare un ordine (ad esempio per cambiare stato, informazioni, ecc.)
+    // Metodo per aggiornare un ordine 
     public function update(Request $request, $id)
     {
         // Trova l'ordine da aggiornare
@@ -93,18 +93,18 @@ class OrderController extends Controller
             'delivery_time' => $validated['delivery_time'],
         ]);
 
-        // Redirigi con un messaggio di successo
+        // Messaggio di successo
         return redirect()->route('admin.orders')->with('success', 'Ordine aggiornato con successo!');
     }
 
-    // Metodo per eliminare un ordine (opzionale)
+    // Metodo per eliminare un ordine 
     public function destroy($id)
     {
         // Trova l'ordine e cancella
         $order = Order::findOrFail($id);
         $order->delete();
 
-        // Redirigi con un messaggio di successo
+        // Messaggio di successo
         return redirect()->route('admin.orders')->with('success', 'Ordine cancellato con successo!');
     }
 }

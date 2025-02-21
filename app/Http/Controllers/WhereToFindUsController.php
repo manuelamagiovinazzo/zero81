@@ -8,6 +8,6 @@ class WhereToFindUsController extends Controller
 {
     public function index()
     {
-        return view('where_to_find_us'); // Assicurati di avere una vista chiamata where_to_find_us.blade.php
+        return view('where_to_find_us'); // Vista per "Dove trovarci"
     }
 }

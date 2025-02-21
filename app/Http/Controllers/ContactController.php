@@ -7,6 +7,6 @@ class ContactController extends Controller
 {
     public function index()
     {
-        return view('contacts'); // Assicurati di avere una vista chiamata contacts.blade.php
+        return view('contacts'); // Si collega alla pagina contacts in cui vengono mostrati i contatti di Zero81
     }
 }
