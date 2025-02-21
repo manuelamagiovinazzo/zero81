@@ -62,7 +62,7 @@ header {
     font-family: Lexend;
     font-size: 1.25rem;
     font-weight: bold; /* Testo in grassetto */
-    color: #FFFFFF !important;
+    color: #E0E0E0 !important;
     transition: color 0.5s ease;
 }
 
@@ -97,13 +97,13 @@ header {
     right: 140px;
     transform: translateY(-50%);
     border-width: 1px;  /* Bordo sottile bianco */
-    border-color: white;    
+    border-color: #E0E0E0;    
     height: 30px;
     width: 240px;
     text-align: center;
     border-radius: 10px;
     text-decoration: none;
-    color: white;
+    color: #E0E0E0;
     background-color: #777;  /* Sfondo nero */
     display: flex;
     align-items: center;

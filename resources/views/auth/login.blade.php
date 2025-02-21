@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin - Zero81</title>
+    <title>Login - Zero81</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}">
 
     <style>
         body {
@@ -40,6 +41,7 @@
             max-width: 400px;
             width: 100%;
             text-align: center;
+            animation: fadeIn 2s ease-out;
         }
 
         .login-container h1 {
@@ -100,8 +102,6 @@
         .image-container {
             max-width: 100%;
             height: auto;
-            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.5);
-            opacity: 0.8;
         }
 
         .title-container {
@@ -159,8 +159,7 @@
     </div>
 
     <div class="right-section">
-        <img src="{{ asset('img/hero-1.jpg') }}" alt="Image" class="image-container">
+        <img src="{{ asset('img/login/div-login.png') }}" alt="Image" class="image-container">
     </div>
-
 </body>
 </html>

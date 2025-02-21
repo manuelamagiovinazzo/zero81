@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <!-- Impostazione dei metadati per la pagina -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu - Zero81</title>
 
-    <!-- Inclusione di librerie CSS esterne (Bootstrap e Google Fonts) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -16,55 +14,57 @@
     <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
     <style>
-        /* Impostazioni generali per il corpo della pagina */
         body {
             font-family: 'Lexend', sans-serif;
-            background-color: #222; /* Sfondo scuro */
-            color: #fff; /* Testo bianco */
-            padding-top: 5%; /* Spazio aggiuntivo per evitare sovrapposizione con l'intestazione */
+            background-color: #222; 
+            color: #fff; 
+            padding-top: 5%; 
         }
 
-        /* Stile del titolo centrato */
         .text-center {
             font-size: 5rem;
             font-family: Sour Gummy;
             border-bottom: 1px solid;
             margin-top: -20px;
             text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
+            color: #E0E0E0; 
         }
 
-        /* Container principale per il layout */
         .container {
             max-width: 1200px;
         }
 
-        /* Layout a griglia per i menu */
         .menu-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
         }
 
-        /* Sezione delle categorie di menu */
         .category-section {
             width: 100%;
             margin-bottom: 40px;
         }
 
-        /* Contenitore di ricerca per il menu */
         .search-container {
-            display: flex; /* Usa Flexbox per il layout */
-            gap: 20px; /* Spazio tra gli elementi */
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        /* Layout per i piatti del menu */
+        .search-input {
+            width: 250px; 
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
         .menu-items {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
         }
 
-        /* Stile della carta del menu */
         .menu-card {
             background-color: #fff;
             padding: 15px;
@@ -77,13 +77,11 @@
             background-color: #555;
         }
 
-        /* Effetto hover sulla carta del menu */
         .menu-card:hover {
-            background-color: #777; /* Colore più chiaro al passaggio del mouse */
+            background-color: #777;
             box-shadow: 0px 0px 20px rgb(0, 0, 1);
         }
 
-        /* Stile del nome dell'elemento nel menu */
         .item-name {
             text-align: left;
             font-family: Sour Gummy;
@@ -91,19 +89,16 @@
             margin-top: 10px;
         }
 
-        /* Stile della descrizione dell'elemento */
         .item-description {
             font-style: italic;
         }
 
-        /* Stile per la foto del menu */
         .menu-photo {
             max-width: 100%;
             height: auto;
             border-radius: 20px;
         }
 
-        /* Stile per il pulsante di aggiunta al carrello */
         .btn {
             margin-top: 10px;
             display: flex;
@@ -111,7 +106,6 @@
             align-items: center;
         }
 
-        /* Stile del pulsante principale */
         .btn-primary {
             width: 50px;
             height: 50px;
@@ -123,12 +117,10 @@
             background-color: green;
         }
 
-        /* Effetto hover per il pulsante */
         .btn-primary:hover {
             background-color: #90EE90;
         }
-
-        /* Barra di categorie */
+  
         .categories-bar {
             margin-bottom: 20px;
             background-color: #222;
@@ -136,33 +128,31 @@
             margin-top: 30px;
         }
 
-        /* Link della barra di categorie */
         .categories-bar a {
-            color: white;
+            color: #E0E0E0;
             font-size: 25px;
+            text-decoration: none;
+            font-weight: bold;
         }
 
-        /* Layout della barra di navigazione delle categorie */
         .categories-bar-nav {
             list-style: none;
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 60px;
             padding: 0;
         }
 
-        /* Link della categoria (per una visualizzazione attiva e hover) */
         .categories-bar-link.active, .categories-bar-link:hover {
             font-size: 35px;
-            font-weight: bold;
-            background-color: #A20021;
             cursor: pointer;
-            border-radius: 10px; /* Bordo arrotondato quando selezionato */
-            color: white;
+            color: #E0E0E0;
             transition: font-size 0.3s ease-in-out;
+            background-color: #A20021;
+            border-radius: 10px;
+            padding: 10px;
         }
 
-        /* Pulsante flottante per il carrello */
         .floating-cart-button {
             position: fixed;
             bottom: 20px;
@@ -178,22 +168,19 @@
             transition: transform 0.3s ease;
         }
 
-        /* Link del carrello (con contatore degli articoli) */
         .cart-link {
             display: flex;
             justify-content: center;
             align-items: center;
-            text-decoration: none; /* Rimuove la sottolineatura dal link */
-            position: relative; /* Necessario per il posizionamento assoluto del contatore */
+            text-decoration: none;
+            position: relative;
         }
 
-        /* Immagine del carrello */
         .cart-image {
             width: 80px;
             height: 80px;
         }
 
-        /* Contatore degli articoli nel carrello */
         .cart-count {
             position: absolute;
             width: 40px;
@@ -201,17 +188,15 @@
             top: 2px;
             right: 2px;
             background-color: red;
-            color: white;
+            color: #E0E0E0;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 16px;
             font-weight: bold;
-            line-height: 1; /* Allinea il testo al centro */
         }
 
-        /* Testo sugli allergeni */
         .allergeni {
             font-size: 1rem;
             font-style: italic;
@@ -221,27 +206,22 @@
 </head>
 <body>
 
-    <!-- Inclusione del file header e del pulsante indietro -->
     @include('/header_footer/header')
     @include('header_footer/back_button')
 
-    <!-- Contenitore principale del menu -->
     <div class="container my-5">
         <h1 class="text-center">IL NOSTRO MENÙ</h1>
 
-        <!-- Sezione di ricerca del menu -->
         <div class="search-container">
             <p>🔎</p>
             <input type="text" id="search-input" class="search-input" placeholder="Cerca una pizza..." onkeyup="searchMenu()">
         </div>
 
-        <!-- Barra di categorie -->
         <nav class="categories-bar">
             <ul class="categories-bar-nav">
                 <li class="categories-bar-item">
                     <a class="categories-bar-link active" href="#" data-category="all">Tutti</a>
                 </li>
-                <!-- Ciclo per visualizzare le categorie dinamicamente -->
                 @foreach ($categories as $category)
                     <li class="categories-bar-item">
                         <a class="categories-bar-link" href="#" data-category="{{ $category->id }}">{{ $category->name }}</a>
@@ -250,7 +230,6 @@
             </ul>
         </nav>
 
-        <!-- Messaggio di successo -->
         @if(session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
@@ -258,47 +237,47 @@
             </div>
         @endif
 
-        <!-- Visualizzazione dei piatti del menu -->
         <div class="menu-grid">
-            @foreach ($categories as $category)
-                <div class="category-section" data-category="{{ $category->id }}">
-                    <div class="menu-items">
-                        @foreach ($category->menus as $item)
-                            <div class="menu-card">
-                                <img src="{{ asset('img/hero-2.jpg') }}" alt="{{ $item->name }}" class="menu-photo">
-                                <h5 class="item-name"> {{ $item->name }}</h5>
-                                <p class="item-description">{{ $item->description }}</p>
-                                <p class="item-price"> €{{ number_format($item->price, 2) }}</p>
-                                <form action="{{ route('cart.add', $item->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="btn btn-primary">+</button>
-                                </form>
-                            </div>
-                        @endforeach
-                    </div>
+        @foreach ($categories as $category)
+            <div class="category-section" data-category="{{ $category->id }}">
+                <div class="menu-items">
+                    @foreach ($category->menus as $item)
+                        <div class="menu-card">
+                            {{-- Costruisci il percorso dell'immagine --}}
+                            @php
+                                $path = asset('img/' . 'menu/' . $category->name . '/' . $item->name . '.png');
+                            @endphp
+                            <img src="{{ $path }}" alt="{{ $item->name }}" class="menu-photo">
+                            <h5 class="item-name"> {{ $item->name }}</h5>
+                            <p class="item-description">{{ $item->description }}</p>
+                            <p class="item-price"> €{{ number_format($item->price, 2) }}</p>
+                            <form action="{{ route('cart.add', $item->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-primary">+</button>
+                            </form>
+                        </div>
+                    @endforeach
                 </div>
-            @endforeach
+            </div>
+        @endforeach
         </div>
 
-        <!-- Nota sugli allergeni -->
+
         <p class="allergeni">**Attenzione: Alcuni dei nostri piatti possono contenere allergeni come frutta a guscio, latticini, glutine, crostacei 
             e altri ingredienti. Se hai esigenze dietetiche particolari o allergie alimentari, ti preghiamo di informare il nostro staff prima di effettuare 
             l'ordine. Faremo del nostro meglio per soddisfare le tue necessità e garantire un'esperienza sicura e piacevole.</p>
 
-        <!-- Pulsante flottante per il carrello -->
         <div class="floating-cart-button">
             <a href="/cart" class="cart-link">
-                <img src="{{ asset('img/logo-carrello.svg') }}" alt="Cart" class="cart-image">
+                <img src="{{ asset('img/logos/logo-carrello.svg') }}" alt="Cart" class="cart-image">
                 <span class="cart-count">{{ count(session('cart', [])) }}</span>
             </a>
         </div>
 
     </div>
 
-    <!-- Inclusione di Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Script per la gestione delle categorie di menu -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.querySelectorAll('.categories-bar-link');
@@ -322,12 +301,10 @@
                 });
             });
 
-            // Mostra tutte le categorie di default
             document.querySelector('[data-category="all"]').click();
         });
     </script>
 
-    <!-- Script per la ricerca del menu -->
     <script>
         function searchMenu() {
             const query = document.getElementById('search-input').value.toLowerCase();
@@ -349,7 +326,6 @@
                     }
                 });
 
-                // Nascondi la categoria se non ci sono piatti che corrispondono alla ricerca
                 category.style.display = categoryHasMatches ? 'block' : 'none';
             });
         }

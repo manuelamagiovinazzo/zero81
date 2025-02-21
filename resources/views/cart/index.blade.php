@@ -156,7 +156,7 @@
                                     <td>
                                         <!-- Pulsante per rimuovere la pizza dal carrello -->
                                         <a href="{{ route('cart.remove', $id) }}" class="btn btn-danger">
-                                            <img src="/img/cestino.svg" alt="Rimuovi" class="icon-remove">
+                                            <img src="/img/logos/cestino.svg" alt="Rimuovi" class="icon-remove">
                                         </a>
                                     </td>
                                 </tr>

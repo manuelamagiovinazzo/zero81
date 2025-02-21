@@ -66,11 +66,11 @@
     }
 
     .card-front {
-        background: url('/img/fronte.png') no-repeat center/cover;
+        background: url('/img/fidelity_card/fronte.png') no-repeat center/cover;
     }
 
     .card-back {
-        background: url('/img/retro.png') no-repeat center/cover;
+        background: url('/img/fidelity_card/retro.png') no-repeat center/cover;
         transform: rotateY(180deg);
     }
 
@@ -85,8 +85,7 @@
     .progress-bar {
         height: 20px;
         background: #A20021;
-        width: {{ $progress }}%;
-        transition: width 2s ease-in-out;
+        width: {{ $progress*3 }}%;
     }
 
     .low-section {
@@ -108,7 +107,6 @@
         text-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
     }
 
-    /* Stile per il testo esplicativo */
     .loyalty-explanation {
         font-family: Lexend, sans-serif;
         color: white;
@@ -136,6 +134,7 @@
         color: black;
     }
 </style>
+
 @include('header_footer/back_button')
 <div class="loyalty-card-container">
     <h2 class="title">La tua Tessera Fedeltà</h2>
@@ -157,8 +156,8 @@
         <p>La tua tessera fedeltà ti premia per ogni acquisto effettuato. Ecco i vantaggi che puoi ottenere:</p>
         <ul>
             <li><strong>Nuovo Arrivato</strong>, accumula ordini per aumentare di livello!</li>
-            <li><strong>A €50 spesi</strong>: Raggiungi il livello <strong>Cliente Affezionato</strong> e ottieni una <strong>bevanda gratuita</strong> alla tua prossima visita!</li>
-            <li><strong>A €70 spesi</strong>: Passa al livello <strong>Top Fan</strong> e ricevi una <strong>pizza semplice gratuita</strong>!</li>
+            <li><strong>A €50 spesi</strong>: Raggiungi il livello <strong>Cliente Affezionato</strong> e ottieni una <strong>Bevanda Gratuita</strong> alla tua prossima visita!</li>
+            <li><strong>A €70 spesi</strong>: Passa al livello <strong>Top Fan</strong> e ricevi una <strong>Pizza Semplice gratuita</strong>!</li>
         </ul>
     </div>
     </div>

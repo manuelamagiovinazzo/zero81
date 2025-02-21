@@ -3,7 +3,7 @@
         <div class="row">
             <!-- Sezione Logo -->
             <div class="col-md-4 footer-section">
-                <img src="{{ asset('img/logo.png') }}" alt="Zero81 Logo">
+                <img src="{{ asset('img/logos/logo.png') }}" alt="Zero81 Logo">
                 <p class="slogan">Termini e condizioni</p>
                 <p class="slogan">Informativa sulla privacy</p>
             </div>
@@ -15,15 +15,15 @@
                     <div style="display: flex; gap: 15px;">
                         <a href="https://www.instagram.com/zero81pizzeria/" target="_blank" style="display: flex; align-items: center;">
                             <i class="fab fa-instagram" style="font-size: 24px; margin-right: 5px;"></i>
-                            <img src="{{ asset('img/logo-insta.png') }}" alt="Instagram Logo" style="width: 30px; height: 30px;">
+                            <img src="{{ asset('img/logos/logo-insta.png') }}" alt="Instagram Logo" style="width: 30px; height: 30px;">
                         </a>
                         <a href="https://www.facebook.com/zero81pizzeria" target="_blank" style="display: flex; align-items: center;">
                             <i class="fab fa-facebook" style="font-size: 24px; margin-right: 5px;"></i>
-                            <img src="{{ asset('img/logo-facebook.png') }}" alt="Facebook Logo" style="width: 30px; height: 30px;">
+                            <img src="{{ asset('img/logos/logo-facebook.png') }}" alt="Facebook Logo" style="width: 30px; height: 30px;">
                         </a>
-                        <a href="https://www.tiktok.com/zero81pizzeria" target="_blank" style="display: flex; align-items: center;">
+                        <a href="https://www.tiktok.com/@zero81pizzeria" target="_blank" style="display: flex; align-items: center;">
                             <i class="fab fa-tiktok" style="font-size: 24px; margin-right: 5px;"></i>
-                            <img src="{{ asset('img/logo-tiktok.png') }}" alt="TikTok Logo" style="width: 30px; height: 30px;">
+                            <img src="{{ asset('img/logos/logo-tiktok.png') }}" alt="TikTok Logo" style="width: 30px; height: 30px;">
                         </a>
                     </div>
                 </div>

@@ -19,7 +19,6 @@
             padding-bottom: 5%;
         }
 
-        /* Sfondo grigio scuro */
         .offcanvas {
             background-color: #2; 
             color: #FFFFFF;
@@ -37,19 +36,18 @@
         }
 
         .offcanvas a:hover {
-            color: #F52F57; /* Colore rosso */
+            color: #F52F57;
         }
-
 
         .navbar {
             width: 100%;
         }
 
         .navbar-nav .nav-link {
-            text-transform: uppercase; /* Scritte in caps lock */
+            text-transform: uppercase;
             font-family: Lexend;
             font-size: 1.25rem;
-            font-weight: bold; /* Testo in grassetto */
+            font-weight: bold; 
             color: #FFFFFF !important;
             transition: color 0.5s ease;
         }
@@ -60,12 +58,10 @@
             top: -15px;
         }
 
-        /* Hover rosso sulle voci del menù */
         .navbar-nav .nav-link:hover {
-            color: #F52F57 !important; /* Colore rosso */
+            color: #F52F57 !important;
         }
 
-        /* Stile per il pulsante carrello */
         .cart-icon {
             position: absolute;
             top: 56%;
@@ -144,19 +140,6 @@
             background-color: #8A001B; 
         }
     
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .footer-section {
-                text-align: center;
-            }
-            .social-icons {
-                text-align: center;
-            }
-            .header-section {
-                text-align: center;
-            }
-        }
-
     </style>
 </head>
 
@@ -169,7 +152,7 @@
             <p class="text-center-important">
                 Ordine: #{{ $orderDetails['id'] ?? 'ID non disponibile' }}
             </p>
-            <img src="{{ asset('img/ordine-successo.png') }}" alt="Logo Successo" class="order-success-logo">
+            <img src="{{ asset('img/logos/ordine-successo.png') }}" alt="Logo Successo" class="order-success-logo">
             <p class="text-center-important">
             🕒 Verrà consegnato entro le <strong>{{ $orderDetails['delivery_time'] ?? 'orario non disponibile' }}</strong>
             </p>

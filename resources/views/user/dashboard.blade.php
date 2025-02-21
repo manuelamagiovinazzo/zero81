@@ -153,7 +153,7 @@
 
 <div class="dashboard-container">
     <!-- Foto profilo (usa l'immagine dell'utente) -->
-    <img src="{{ asset('img/iconaprova.png') }}" alt="User Profile" class="profile-picture">
+    <img src="{{ asset('img/user_icons/iconaprova.png') }}" alt="User Profile" class="profile-picture">
 
     <!-- Testo di benvenuto con font e colore personalizzato -->
     <h1 class="welcome-text">

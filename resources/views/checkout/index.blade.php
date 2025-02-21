@@ -98,7 +98,7 @@
                 @php
                     $availableTimeSlots = [];
                     // Connect to the database
-                    $mysqli = new mysqli("localhost", "manuela", "password", "Zero81");
+                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
 
                     // Check connection
                     if ($mysqli->connect_error) {
@@ -217,7 +217,7 @@
         </div>
 
         <!-- Bottone di conferma -->
-        <button type="submit" class="btn btn-success btn-lg">✅ Conferma Ordine</button>
+        <button type="submit" class="btn btn-success btn-lg">Conferma Ordine</button>
     </div>
 </form>
 
