@@ -43,5 +43,26 @@ class OrderAdminController extends Controller
 
         return redirect()->route('admin.orders.index')->with('success', 'Ordine eliminato con successo!');
     }
-}
 
+    // Fetch today's orders
+    public function getTodayOrders()
+    {
+        $today = now()->startOfDay();
+        $orders = Order::where('created_at', '>=', $today)
+                       ->where('status', '!=', 'completed')
+                       ->orderBy('created_at', 'desc')
+                       ->get();
+
+        return view('admin.orders.in_progress', compact('orders'));
+    }
+
+    // Mark an order as completed
+    public function completeOrder($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = 'completed';
+        $order->save();
+
+        return redirect()->route('admin.orders.in_progress')->with('success', 'Ordine completato con successo!');
+    }
+}

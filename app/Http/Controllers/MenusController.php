@@ -29,4 +29,3 @@ class MenusController extends Controller
         return response()->json($pizze);
     }
 }
-

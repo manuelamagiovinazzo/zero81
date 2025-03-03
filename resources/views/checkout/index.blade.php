@@ -98,7 +98,7 @@
                 @php
                     $availableTimeSlots = [];
                     // Connect to the database
-                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
+                    $mysqli = new mysqli("localhost", "huzi", "Ah11974h@1", "Zero81");
 
                     // Check connection
                     if ($mysqli->connect_error) {

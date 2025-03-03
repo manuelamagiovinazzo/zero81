@@ -60,6 +60,10 @@
         background-color: #f0ad4e;
     }
 
+    .btn-info {
+        background-color: #17a2b8;
+    }
+
     .logout-btn {
         background-color: #d9534f;
         color: white;
@@ -88,6 +92,7 @@
     <div class="mt-4">
         <a href="{{ url('/admin/orders') }}" class="action-btn btn-primary">📦 Gestione Ordini</a>
         <a href="{{ url('/admin/reservations') }}" class="action-btn btn-warning">📅 Gestione Prenotazioni</a>
+        <a href="{{ route('admin.orders.in_progress') }}" class="action-btn" style="background-color: #28a745;">📦 Visualizza Ordini in Corso</a>
     </div>
 </div>
 @endsection
