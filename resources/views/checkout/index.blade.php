@@ -76,8 +76,6 @@
             }
         }
     </style>
-        
-    </style>
 </head>
 <body>
     @include('/header_footer/header')
@@ -88,7 +86,7 @@
     <h1 class="text-center">CHECKOUT</h1>
 
     <!-- Form di checkout -->
-    <form action="{{ route('checkout.confirm') }}" method="POST" class="mt-4">
+    <form action="{{ route('checkout.confirm') }}" method="POST" class="mt-4" id="checkout-form">
     @csrf
 
     <div class="section">
@@ -334,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const addressInput = document.getElementById('delivery_address');
@@ -359,6 +357,24 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.key === 'Enter' && document.querySelector('.pac-container:visible')) {
             e.preventDefault();
         }
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const allowedPostalCodes = ['44042', '40066', '40050'];
+    const form = document.getElementById('checkout-form');
+    const addressInput = document.getElementById('delivery_address');
+
+    form.addEventListener('submit', function(event) {
+        const address = addressInput.value;
+        const postalCode = address.match(/\b\d{5}\b/);
+
+        if (!postalCode || !allowedPostalCodes.includes(postalCode[0])) {
+            event.preventDefault();
+            alert('Indirizzo fuori dall\'area di consegna');
+        } 
     });
 });
 </script>
