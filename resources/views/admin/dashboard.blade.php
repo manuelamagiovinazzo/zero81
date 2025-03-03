@@ -7,14 +7,11 @@
 <style>
     /* Contenitore principale */
     .dashboard-container {
-        background-color: #222;
         color: white;
         padding: 30px;
-        border-radius: 10px;
         max-width: 800px;
         margin: 40px auto;
         text-align: center;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
     }
 
     /* Titolo con font speciale */
@@ -36,7 +33,7 @@
 
     /* Stile dei pulsanti */
     .action-btn {
-        font-family: 'Sour Gummy', sans-serif;
+        font-family: 'Lexend', sans-serif;
         font-size: 18px;
         padding: 15px 30px;
         text-decoration: none;
@@ -52,15 +49,15 @@
         background-color: rgba(255, 255, 255, 0.1);
     }
 
-    .btn-primary {
+    .btn-orders{
         background-color: #007bff;
     }
 
-    .btn-warning {
+    .btn-reservations {
         background-color: #f0ad4e;
     }
 
-    .btn-info {
+    .btn-inprogress {
         background-color: #17a2b8;
     }
 
@@ -82,17 +79,17 @@
 
 <div class="dashboard-container">
     <!-- Aggiungi l'icona dell'admin -->
-    <img src="{{ asset('img/' . (Auth::user()->email == 'manuelama.giovinazzo@edu.unife.it' ? 'manu.jpeg' : (Auth::user()->email == 'giovanni.zerlotin@edu.unife.it' ? 'gio.jpeg' : (Auth::user()->email == 'huzaifa.ahmed@edu.unife.it' ? 'uzi.jpeg' : 'riccardo.jpeg')))) }}" alt="Admin Icon" class="admin-icon">
+    <img class="admin-icon" src="{{ asset('img/user_icons/riccardo.jpeg') }}"> 
 
     <!-- Testo di benvenuto con font e colore personalizzato -->
-    <h1 class="welcome-text">Benvenuto nell'Area Admin, {{ Auth::user()->name }} 🍕</h1>
+    <h1 class="welcome-text">Benvenuto nell'Area Admin, {{ Auth::user()->name }}</h1>
     <p class="lead">Gestisci gli ordini e le prenotazioni ricevute dagli utenti.</p>
 
     <!-- Pulsanti per le azioni principali con distanziamento maggiore -->
     <div class="mt-4">
-        <a href="{{ url('/admin/orders') }}" class="action-btn btn-primary">📦 Gestione Ordini</a>
-        <a href="{{ url('/admin/reservations') }}" class="action-btn btn-warning">📅 Gestione Prenotazioni</a>
-        <a href="{{ route('admin.orders.in_progress') }}" class="action-btn" style="background-color: #28a745;">📦 Visualizza Ordini in Corso</a>
+        <a href="{{ url('/admin/orders') }}" class="action-btn btn-orders">📦 Gestione Ordini</a>
+        <a href="{{ url('/admin/reservations') }}" class="action-btn btn-reservations">📅 Gestione Prenotazioni</a>
+        <a href="{{ route('admin.orders.in_progress') }}" class="action-btn btn-inprogress">📦 Visualizza Ordini in Corso</a>
     </div>
 </div>
 @endsection

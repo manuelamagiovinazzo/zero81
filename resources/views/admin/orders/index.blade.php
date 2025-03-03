@@ -15,7 +15,7 @@
             color: #fff;
         }
         .table th {
-            background-color: #444;
+            background-color: white;
         }
         .table td {
             vertical-align: middle;
@@ -35,7 +35,7 @@
 </head>
 <body>
     <div class="container my-5">
-        <h1 class="text-center mb-4">📦 Elenco Ordini</h1>
+        <h1 class="text-center mb-4">📦 Gestione Ordini</h1>
         
         <!-- Barra di ricerca -->
          <form action="{{ route('admin.orders.index') }}" method="GET" class="mb-3 d-flex">
