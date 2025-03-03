@@ -15,7 +15,7 @@
             color: #fff;
         }
         .table th {
-            background-color: #444;
+            background-color: white;
         }
         .table td {
             vertical-align: middle;

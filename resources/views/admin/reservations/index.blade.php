@@ -10,7 +10,6 @@
         body {
             background-color: #222;
             color: #fff;
-            padding-top: 5%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -19,12 +18,11 @@
 
         /* Applica il font Sour Gummy solo al titolo */
         h1 {
-            font-family: 'Sour Gummy', sans-serif;
+            font-family: 'Lexend', sans-serif;
             text-align: center;
             margin-bottom: 30px;
             font-size: 3rem;
-            color: red;
-            text-shadow: 2px 2px 10px rgba(0, 0, 0, 1);
+            color: white;
         }
 
         .table {
@@ -33,8 +31,8 @@
         }
 
         .table th {
-            background-color: #444;
-            color: #fff;
+            background-color: white;
+            color: black;
         }
 
         .table td {
@@ -61,11 +59,8 @@
 
         .content {
             width: 100%;
-            max-width: 900px;
+            max-width: 1200px;
             padding: 30px;
-            background-color: #222;
-            border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
             text-align: center;
         }
 
