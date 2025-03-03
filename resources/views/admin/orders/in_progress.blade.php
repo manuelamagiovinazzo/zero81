@@ -35,6 +35,8 @@
                 <tr>
                     <th>ID Ordine</th>
                     <th>Cliente</th>
+                    <th>Indirizzo di Consegna</th>
+                    <th>Telefono</th>
                     <th>Data</th>
                     <th>Azioni</th>
                 </tr>
@@ -44,6 +46,8 @@
                 <tr>
                     <td>{{ $order->id }}</td>
                     <td>{{ $order->user->name }}</td>
+                    <td>{{ $order->delivery_address }}</td>
+                    <td>{{ $order->phone }}</td>
                     <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
                     <td>
                         <form action="{{ route('admin.orders.complete', $order->id) }}" method="POST" style="display:inline;">
