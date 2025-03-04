@@ -63,6 +63,18 @@
             text-transform: uppercase;
         }
 
+        .error-message {
+            color: red;
+            font-size: 0.9rem;
+            display: none;
+            margin-top: 5px;
+        }
+
+        .error-icon {
+            color: red;
+            margin-right: 5px;
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .footer-section {
@@ -76,8 +88,6 @@
             }
         }
     </style>
-        
-    </style>
 </head>
 <body>
     @include('/header_footer/header')
@@ -88,7 +98,7 @@
     <h1 class="text-center">CHECKOUT</h1>
 
     <!-- Form di checkout -->
-    <form action="{{ route('checkout.confirm') }}" method="POST" class="mt-4">
+    <form action="{{ route('checkout.confirm') }}" method="POST" class="mt-4" id="checkout-form">
     @csrf
 
     <div class="section">
@@ -203,6 +213,7 @@
                 </button>
             </div>
             <div class="invalid-feedback">Inserisci un indirizzo di consegna valido</div>
+            <div id="address-error" class="error-message"><i class="fas fa-exclamation-circle error-icon"></i>Indirizzo fuori dall'area di consegna</div>
         </div>
     </div>
 
@@ -334,9 +345,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const addressInput = document.getElementById('delivery_address');
@@ -360,6 +369,33 @@ document.addEventListener('DOMContentLoaded', function() {
     addressInput.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' && document.querySelector('.pac-container:visible')) {
             e.preventDefault();
+        }
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const allowedPostalCodes = ['44042', '40066', '40050'];
+    const form = document.getElementById('checkout-form');
+    const addressInput = document.getElementById('delivery_address');
+    const addressError = document.getElementById('address-error');
+
+    form.addEventListener('submit', function(event) {
+        const address = addressInput.value;
+        const postalCode = address.match(/\b\d{5}\b/);
+        const houseNumber = address.match(/\b\d+\b/);
+
+        if (!postalCode || !allowedPostalCodes.includes(postalCode[0])) {
+            event.preventDefault();
+            addressError.innerHTML = '<i class="fas fa-exclamation-circle error-icon"></i>Indirizzo fuori dall\'area di consegna';
+            addressError.style.display = 'block';
+        } else if (!houseNumber) {
+            event.preventDefault();
+            addressError.innerHTML = '<i class="fas fa-exclamation-circle error-icon"></i>Numero civico mancante nell\'indirizzo di consegna';
+            addressError.style.display = 'block';
+        } else {
+            addressError.style.display = 'none';
         }
     });
 });
