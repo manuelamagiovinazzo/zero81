@@ -7,51 +7,51 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-    background-color: #222;
-    color: #fff;
-}
+            background-color: #222;
+            color: #fff;
+        }
 
-.table {
-    background-color: #2b2b2b;
-    color: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #444;
-}
+        .table {
+            background-color: #2b2b2b;
+            color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
 
-.table thead th {
-    background-color: #444;
-    color: #fff;
-    border-bottom: 3px solid #555;
-    text-align: center;
-    padding: 12px;
-}
+        .table thead th {
+            background-color: #444;
+            color: #fff;
+            border-bottom: 3px solid #555;
+            text-align: center;
+            padding: 12px;
+        }
 
-.table tbody tr {
-    transition: background-color 0.3s ease-in-out;
-}
+        .table tbody tr {
+            transition: background-color 0.3s ease-in-out;
+        }
 
-.table tbody tr:hover {
-    background-color: #3d3d3d;
-}
+        .table tbody tr:hover {
+            background-color: #3d3d3d;
+        }
 
-.table td {
-    vertical-align: middle;
-    text-align: center;
-    padding: 10px;
-    border-color: #555;
-}
+        .table td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 10px;
+            border-color: #555;
+        }
 
-.btn-success {
-    background-color: #28a745;
-    border: none;
-    transition: background-color 0.3s ease-in-out, transform 0.2s;
-}
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            transition: background-color 0.3s ease-in-out, transform 0.2s;
+        }
 
-.btn-success:hover {
-    background-color: #218838;
-    transform: scale(1.05);
-}
+        .btn-success:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
     </style>
 </head>
 <body>
@@ -70,7 +70,7 @@
                     <th>Indirizzo di Consegna</th>
                     <th>Telefono</th>
                     <th>Data</th>
-                    <th>Fascia Oraria</th> 
+                    <th>Fascia Oraria</th>
                     <th>Azioni</th>
                 </tr>
             </thead>
@@ -82,7 +82,7 @@
                     <td>{{ $order->delivery_address }}</td>
                     <td>{{ $order->phone }}</td>
                     <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
-                    <td>{{ $order->delivery_time }}</td> 
+                    <td>{{ $order->delivery_time }}</td>
                     <td>
                         <form action="{{ route('admin.orders.complete', $order->id) }}" method="POST" style="display:inline;">
                             @csrf
