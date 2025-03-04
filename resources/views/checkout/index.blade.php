@@ -384,6 +384,7 @@ document.addEventListener('DOMContentLoaded', function() {
     form.addEventListener('submit', function(event) {
         const address = addressInput.value;
         const postalCode = address.match(/\b\d{5}\b/);
+        const houseNumber = address.match(/\b\d+\b/);
 
         if (!postalCode || !allowedPostalCodes.includes(postalCode[0])) {
             event.preventDefault();
