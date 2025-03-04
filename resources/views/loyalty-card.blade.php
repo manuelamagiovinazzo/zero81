@@ -8,11 +8,7 @@
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
-<style>
-    .body{
-        padding-top: 100px;
-    }
-    
+<style> 
     .title {
         font-size: 3rem;
         font-family: Lexend; 
