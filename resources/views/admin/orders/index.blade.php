@@ -7,30 +7,91 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
-            background-color: #222;
-            color: #fff;
-        }
-        .table {
-            background-color: #333;
-            color: #fff;
-        }
-        .table th {
-            background-color: white;
-        }
-        .table td {
-            vertical-align: middle;
-        }
-        .order-details {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .order-details li {
-            background-color: #555;
-            padding: 5px;
-            border-radius: 5px;
-            margin-bottom: 3px;
-        }
+    background-color: #222;
+    color: #fff;
+}
+
+.table {
+    background-color: #2b2b2b;
+    color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #444;
+}
+
+.table thead th {
+    background-color: #444;
+    color: #fff;
+    border-bottom: 3px solid #555;
+    text-align: center;
+    padding: 12px;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background-color: #3d3d3d;
+}
+
+.table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px;
+    border-color: #555;
+}
+
+/* Stile per i dettagli dell'ordine */
+.order-details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-details li {
+    background-color: #666;
+    padding: 6px;
+    border-radius: 5px;
+    margin-bottom: 3px;
+    color: #fff;
+}
+
+/* Barra di ricerca migliorata */
+form.d-flex {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-control {
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.form-control::placeholder {
+    color: #bbb;
+}
+
+.form-control:focus {
+    background-color: #444;
+    color: #fff;
+    border-color: #777;
+    box-shadow: none;
+}
+
+/* Stile per il bottone di ricerca */
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    transition: background-color 0.3s ease-in-out, transform 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
     </style>
 </head>
 <body>
