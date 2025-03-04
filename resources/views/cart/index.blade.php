@@ -151,8 +151,9 @@
                             @foreach(session('cart') as $id => $pizza)
                                 <tr>
                                     <td>{{ $pizza['name'] }}</td>
-                                    <td>€{{ number_format($pizza['price'], 2) }}</td>
                                     <td>x{{ $pizza['quantity'] }}</td>
+                                    <td>€{{ number_format($pizza['price'], 2) }}</td>
+
                                     <td>
                                         <!-- Pulsante per rimuovere la pizza dal carrello -->
                                         <a href="{{ route('cart.remove', $id) }}" class="btn btn-danger">

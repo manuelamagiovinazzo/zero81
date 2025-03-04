@@ -38,6 +38,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
+            justify-content: center;
         }
 
         .category-section {
@@ -51,18 +52,24 @@
             gap: 8px;
         }
 
+        .search-container.p {
+
+            display: flex;
+            text-align: center;
+        }
+
         .search-input {
-            width: 250px; 
+            width: 100%; 
             padding: 8px;
             border-radius: 10px;
-            border: 1px solid #ccc;
-            outline: none;
+            display: flex;
         }
 
         .menu-items {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
+            justify-content: center;
         }
 
         .menu-card {
@@ -75,6 +82,8 @@
             border-radius: 20px;
             transition: background-color 0.3s ease, box-shadow 0.3s;
             background-color: #555;
+            width: 300px;
+            min-height: 400px;
         }
 
         .menu-card:hover {
@@ -87,15 +96,23 @@
             font-family: Sour Gummy;
             font-size: 30px;
             margin-top: 10px;
+            text-shadow: 0px 2px 2px rgb(0, 0, 1);
         }
 
         .item-description {
             font-style: italic;
+            flex-grow: 1;
+        }
+
+        .item-price {
+            font-weight: bold;
+            font-size: 1rem;
+            text-decoration: underline;
         }
 
         .menu-photo {
             max-width: 100%;
-            height: auto;
+            height: 150px;
             border-radius: 20px;
         }
 
@@ -187,7 +204,7 @@
             height: 40px;
             top: 2px;
             right: 2px;
-            background-color: red;
+            background-color:rgb(224, 5, 49);
             color: #E0E0E0;
             border-radius: 50%;
             display: flex;

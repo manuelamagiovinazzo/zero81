@@ -98,7 +98,7 @@
                 @php
                     $availableTimeSlots = [];
                     // Connect to the database
-                    $mysqli = new mysqli("localhost", "huzi", "Ah11974h@1", "Zero81");
+                    $mysqli = new mysqli("localhost", "riccardo", "", "zero81");
 
                     // Check connection
                     if ($mysqli->connect_error) {
@@ -334,7 +334,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script><script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const addressInput = document.getElementById('delivery_address');

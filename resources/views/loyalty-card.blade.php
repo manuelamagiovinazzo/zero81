@@ -9,7 +9,9 @@
 <link rel="stylesheet" href="{{ asset('css/back_button.css') }}">
 
 <style>
-
+    .body{
+        padding-top: 100px;
+    }
     
     .title {
         font-size: 3rem;
