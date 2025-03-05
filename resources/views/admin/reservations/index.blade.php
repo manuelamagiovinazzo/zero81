@@ -11,80 +11,71 @@
             background-color: #222;
             color: #fff;
             display: flex;
-            flex-direction: column;
-            align-items: center;
+            justify-content: center;
+            align-items: flex-start;
             min-height: 100vh;
-        }
-
-        /* Applica il font Sour Gummy solo al titolo */
-        h1 {
-            font-family: 'Lexend', sans-serif;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 3rem;
-            color: white;
-        }
-
-        .table {
-            background-color: #333;
-            color: #fff;
-        }
-
-        .table th {
-            background-color: white;
-            color: black;
-        }
-
-        .table td {
-            vertical-align: middle;
-        }
-
-        .reservation-details {
-            list-style: none;
-            padding: 0;
             margin: 0;
-        }
-
-        .reservation-details li {
-            background-color: #555;
-            padding: 5px;
-            border-radius: 5px;
-            margin-bottom: 3px;
-        }
-
-        .alert {
-            margin-bottom: 20px;
-            text-align: center;
         }
 
         .content {
             width: 100%;
-            max-width: 1200px;
-            padding: 30px;
+            max-width: 900px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .table {
+            background-color: #2b2b2b;
+            color: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+
+        .table thead th {
+            background-color: #444;
+            color: #fff;
+            border-bottom: 3px solid #555;
             text-align: center;
+            padding: 12px;
         }
 
-        .logout {
-            margin-top: auto;
-            background: red;
+        .table tbody tr {
+            transition: background-color 0.3s ease-in-out;
         }
 
-        .logout:hover {
-            background: darkred;
+        .table tbody tr:hover {
+            background-color: #3d3d3d;
+        }
+
+        .table td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 10px;
+            border-color: #555;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+            transition: background-color 0.3s ease-in-out, transform 0.2s;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
 <div class="content">
-    <h1>🍽️ Gestione Prenotazioni</h1>
+    <h1 class="text-center">🍽️ Gestione Prenotazioni</h1>
 
-    <!-- Success Message -->
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <!-- Tabella Prenotazioni -->
     <table class="table table-bordered table-hover">
         <thead>
             <tr>
@@ -111,4 +102,3 @@
 
 </body>
 </html>
-
