@@ -32,15 +32,37 @@ class CheckoutController extends Controller
         $request->validate([
             'delivery_time' => 'required|string',
             'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => [
+                'required',
+                'regex:/^3\d{9}$/', // Verifica che il numero inizi con "3" e abbia 10 cifre
+            ],
             'delivery_address' => 'required|string|max:255',
             'payment_method' => 'required|string|in:contanti,pos',
-        ]);
+            'email' => [
+                'required',
+                'regex:/^[^@]+@[^@]+\.[^@]+$/', // Verifica che l'email rispetti il formato base []@[].[]
+            ],
+        ],
+            [
+                // Messaggi di errore personalizzati
+                'delivery_time.required' => 'Il campo "Fascia oraria" è obbligatorio.',
+                'name.required' => 'Il nome è obbligatorio.',
+                'name.max' => 'Il nome non può superare i 255 caratteri.',
+                'phone.required' => 'Il numero di telefono è obbligatorio.',
+                'phone.regex' => 'Il numero di telefono deve avere 10 cifre e iniziare con "3".',
+                'delivery_address.required' => 'L\'indirizzo di consegna è obbligatorio.',
+                'delivery_address.max' => 'L\'indirizzo di consegna non può superare i 255 caratteri.',
+                'payment_method.required' => 'Il metodo di pagamento è obbligatorio.',
+                'payment_method.in' => 'Il metodo di pagamento deve essere "contanti" o "pos".',
+                'email.required' => 'L\'email è obbligatoria.',
+                'email.regex' => 'Inserisci un\'email valida nel formato [testo]@[dominio].[suffisso].',
+            ]
+        );
 
         // Recupera il carrello dalla sessione
         $cart = session('cart', []);
 
-        // Calcola il totale dell'ordine
+        // Calcola il totale dell'ordine    
         $delivery_fee = 2.00; // Costo fisso della consegna
         $total = collect($cart)->sum(fn($item) => $item['price'] * $item['quantity']) + $delivery_fee;
 

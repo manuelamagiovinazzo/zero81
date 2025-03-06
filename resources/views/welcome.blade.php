@@ -74,7 +74,7 @@
             margin: 15px;
             border: none;
             text-transform: uppercase;
-            border-radius: 5px;
+            border-radius: 10px;
         }
 
         .btn-custom:hover {
