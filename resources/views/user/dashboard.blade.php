@@ -6,6 +6,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lexend&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
+<!-- Include SweetAlert2 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
 <style>
     .btn {
         margin-top: 100px;
@@ -149,6 +152,22 @@
         background-color: #e6b800;
     }
 
+    /* Stile per il pulsante "Modifica" */
+    .edit-button {
+        font-size: 1rem;
+        padding: 5px 10px;
+        border-radius: 5px;
+        background-color: #A20021;
+        color: white;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+    .edit-button:hover {
+        background-color: #F52F57;
+        color: black;
+    }
+
 </style>
 
 <div class="dashboard-container">
@@ -176,6 +195,7 @@
                     <th>Prodotti</th>
                     <th>Totale</th>
                     <th>Data</th>
+                    <th>Azioni</th>
                 </tr>
             </thead>
             <tbody>
@@ -190,15 +210,42 @@
                         <td>{!! $productsList !!}</td> <!-- Mostra i prodotti su più righe -->
                         <td>€{{ number_format($totalPrice, 2) }}</td>
                         <td>{{ \Carbon\Carbon::parse($order->created_at)->format('d-m-Y') }}</td>
+                        <td>
+                            @if($order->status == 'pending')
+                                <a href="{{ url('/orders/edit', $order->id) }}" class="edit-button" onclick="confirmEdit(event, '{{ url('/orders/edit', $order->id) }}')">Modifica</a>
+                            @endif
+                        </td>
                     </tr>
                     <tr class="order-separator">
-                        <td colspan="4"></td>
+                        <td colspan="5"></td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
     @endif
 </div>
+
+<!-- Include SweetAlert2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmEdit(event, url) {
+        event.preventDefault();
+        Swal.fire({
+            title: 'Sei sicuro?',
+            text: "MODIFICARE SOLO IN CASI DI ESTREMA URGENZA?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sì, modifica!',
+            cancelButtonText: 'Annulla'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = url;
+            }
+        });
+    }
+</script>
 @endsection
 
 

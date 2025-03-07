@@ -70,31 +70,25 @@ class OrderController extends Controller
     // Metodo per aggiornare un ordine 
     public function update(Request $request, $id)
     {
-        // Trova l'ordine da aggiornare
         $order = Order::findOrFail($id);
 
-        // Valida i dati inviati dal form
-        $validated = $request->validate([
+        // Ensure the order is still pending
+        if ($order->status != 'pending') {
+            return redirect()->route('user.dashboard')->with('error', 'Non puoi modificare un ordine che non è in corso.');
+        }
+
+        $request->validate([
             'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:255',
-            'total' => 'required|numeric',
-            'payment_method' => 'required|string',
+            'phone' => 'required|string|max:20',
             'delivery_address' => 'required|string|max:255',
-            'delivery_time' => 'required|string',
         ]);
 
-        // Aggiorna l'ordine con i nuovi dati
-        $order->update([
-            'name' => $validated['name'],
-            'phone' => $validated['phone'],
-            'total' => $validated['total'],
-            'payment_method' => $validated['payment_method'],
-            'delivery_address' => $validated['delivery_address'],
-            'delivery_time' => $validated['delivery_time'],
-        ]);
+        $order->user->name = $request->input('name');
+        $order->user->phone = $request->input('phone');
+        $order->user->delivery_address = $request->input('delivery_address');
+        $order->user->save();
 
-        // Messaggio di successo
-        return redirect()->route('admin.orders')->with('success', 'Ordine aggiornato con successo!');
+        return redirect()->route('user.dashboard')->with('success', 'Ordine aggiornato con successo.');
     }
 
     // Metodo per eliminare un ordine 
@@ -106,5 +100,17 @@ class OrderController extends Controller
 
         // Messaggio di successo
         return redirect()->route('admin.orders')->with('success', 'Ordine cancellato con successo!');
+    }
+
+    public function edit($id)
+    {
+        $order = Order::findOrFail($id);
+
+        // Ensure the order is still pending
+        if ($order->status != 'pending') {
+            return redirect()->route('user.dashboard')->with('error', 'Non puoi modificare un ordine che non è in corso.');
+        }
+
+        return view('orders.edit', compact('order'));
     }
 }

@@ -125,7 +125,13 @@ Route::get('/loyalty-card', [LoyaltyController::class, 'show'])->name('loyalty.c
 Route::middleware(['auth'])->group(function () {
     Route::get('/menus', [MenusController::class, 'index'])->name('menus.index');
     Route::get('/menus/search', [MenusController::class, 'search'])->name('menus.search'); // Rotta AJAX per la ricerca
+    Route::get('/orders/edit/{id}', [OrderController::class, 'edit'])->name('orders.edit');
+    Route::put('/orders/update/{id}', [OrderController::class, 'update'])->name('orders.update');
 });
 
 //barra di ricerca
 Route::get('/admin/orders/search', [OrderAdminController::class, 'search'])->name('admin.orders.search')->middleware('auth', 'admin');
+
+Route::middleware(['auth'])->group(function () {
+    Route::put('/orders/update/{id}', [OrderController::class, 'update'])->name('orders.update');
+});
