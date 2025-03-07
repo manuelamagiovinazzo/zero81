@@ -95,12 +95,13 @@
         }
 
         .suggested-slot::after {
-            content: "📍 Consegne vicine";
+            content: "orario consigliato";
             position: absolute;
             bottom: -25px;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             font-size: 0.8rem;
-            color: #28a745;
+            color:rgb(252, 252, 252);
             white-space: nowrap;
             background-color: rgba(0, 0, 0, 0.7);
             padding: 2px 5px;
@@ -492,9 +493,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (addresses.length > 0) {
                 for (const existingAddress of addresses) {
                     try {
+                        console.log(`Calculating distance between ${address} and ${existingAddress}`);
                         const distance = await calculateDistance(address, existingAddress);
+                        console.log(`Distance: ${distance} meters`);
                         // If within 2km (2000 meters)
-                        if (distance <= 1000) {
+                        if (distance <= 2000) {
                             const label = document.querySelector(`label[for="delivery_time_${timeSlot}"]`);
                             if (label) {
                                 label.classList.add('suggested-slot');
