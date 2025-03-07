@@ -65,7 +65,7 @@
 
         .error-message {
             color: red;
-            font-size: 0.9rem;
+            font-size: 1rem;
             display: none;
             margin-top: 5px;
         }
@@ -73,19 +73,6 @@
         .error-icon {
             color: red;
             margin-right: 5px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .footer-section {
-                text-align: center;
-            }
-            .social-icons {
-                text-align: center;
-            }
-            .header-section {
-                text-align: center;
-            }
         }
 
         .suggested-slot {
@@ -216,12 +203,12 @@
         <div class="mb-3 position-relative">
             <label for="phone" class="form-label">📞 Telefono</label>
             <div class="input-group">
-                <input type="tel" class="form-control" id="phone" name="phone" pattern="\+39\s\d{2,4}\s\d{6,10}" placeholder="+39 345 6789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
+                <input type="tel" class="form-control" id="phone" name="phone" pattern="\+39\s\d{2,4}\d{6}" placeholder="+39 3456789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
                 <button class="btn btn-outline-secondary edit-field" type="button" data-field="phone">
                     <i class="fas fa-edit"></i> Modifica
                 </button>
             </div>
-            <div id="phone-error" class="error-message position-absolute top-100 start-0 translate-middle-x mt-2 p-2 bg-danger text-white rounded" style="display: none;">
+            <div id="phone-error" class="error-message" style="display: none;">
                 <i class="fas fa-exclamation-circle error-icon"></i> Formato del numero non corretto
             </div>
         </div>
@@ -230,7 +217,7 @@
         <div class="mb-3 position-relative">
             <label for="email" class="form-label">📧 Email</label>
             <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" value="{{ old('email', $userData['email'] ?? '') }}" required>
-            <div id="email-error" class="error-message position-absolute top-100 start-0 translate-middle-x mt-2 p-2 bg-danger text-white rounded" style="display: none;">
+            <div id="email-error" class="error-message" style="display: none;">
                 <i class="fas fa-exclamation-circle error-icon"></i> Formato dell'email non corretto
             </div>
         </div>
