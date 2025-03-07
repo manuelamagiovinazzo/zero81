@@ -213,21 +213,26 @@
         </div>
 
         <!-- Numero di telefono -->
-        <div class="mb-3">
+        <div class="mb-3 position-relative">
             <label for="phone" class="form-label">📞 Telefono</label>
             <div class="input-group">
-                <input type="tel" class="form-control" id="phone" name="phone" pattern="[0-9]{10,15}" placeholder="3456789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
+                <input type="tel" class="form-control" id="phone" name="phone" pattern="\+39\s\d{2,4}\s\d{6,10}" placeholder="+39 345 6789012" value="{{ old('phone', $userData['phone'] ?? '') }}" required>
                 <button class="btn btn-outline-secondary edit-field" type="button" data-field="phone">
                     <i class="fas fa-edit"></i> Modifica
                 </button>
             </div>
-            <div class="invalid-feedback">Inserisci un numero di telefono valido</div>
+            <div id="phone-error" class="error-message position-absolute top-100 start-0 translate-middle-x mt-2 p-2 bg-danger text-white rounded" style="display: none;">
+                <i class="fas fa-exclamation-circle error-icon"></i> Formato del numero non corretto
+            </div>
         </div>
 
         <!-- Email del cliente -->
-        <div class="mb-3">
+        <div class="mb-3 position-relative">
             <label for="email" class="form-label">📧 Email</label>
             <input type="email" class="form-control" id="email" name="email" placeholder="email@example.com" value="{{ old('email', $userData['email'] ?? '') }}" required>
+            <div id="email-error" class="error-message position-absolute top-100 start-0 translate-middle-x mt-2 p-2 bg-danger text-white rounded" style="display: none;">
+                <i class="fas fa-exclamation-circle error-icon"></i> Formato dell'email non corretto
+            </div>
         </div>
 
         <!-- Indirizzo di consegna -->
@@ -416,6 +421,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('checkout-form');
     const addressInput = document.getElementById('delivery_address');
     const addressError = document.getElementById('address-error');
+    const phoneInput = document.getElementById('phone');
+    const phoneError = document.getElementById('phone-error');
 
     form.addEventListener('submit', function(event) {
         event.preventDefault(); // Always prevent default first
@@ -453,6 +460,15 @@ document.addEventListener('DOMContentLoaded', function() {
             addressError.innerHTML = '<i class="fas fa-exclamation-circle error-icon"></i>Formato indirizzo non valido. Inserire: Via/Piazza, Numero civico, CAP, Città';
             addressError.style.display = 'block';
             return;
+        }
+
+        // Check phone number format
+        const phonePattern = /^\+39\s\d{2,4}\s\d{6,10}$/;
+        if (!phonePattern.test(phoneInput.value)) {
+            phoneError.style.display = 'block';
+            return;
+        } else {
+            phoneError.style.display = 'none';
         }
 
         // If all validations pass
@@ -545,6 +561,49 @@ document.addEventListener('DOMContentLoaded', function() {
             
             suggestTimeSlots(address);
         }
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('checkout-form');
+    const phoneInput = document.getElementById('phone');
+    const phoneError = document.getElementById('phone-error');
+    const emailInput = document.getElementById('email');
+    const emailError = document.getElementById('email-error');
+
+    form.addEventListener('submit', function(event) {
+        const phonePattern = /^\+39\s\d{2,4}\s\d{6,10}$/;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        let valid = true;
+
+        if (!phonePattern.test(phoneInput.value)) {
+            phoneError.style.display = 'block';
+            valid = false;
+        } else {
+            phoneError.style.display = 'none';
+        }
+
+        if (!emailPattern.test(emailInput.value)) {
+            emailError.style.display = 'block';
+            valid = false;
+        } else {
+            emailError.style.display = 'none';
+        }
+
+        if (!valid) {
+            event.preventDefault();
+        }
+    });
+
+    phoneInput.addEventListener('input', function() {
+        phoneError.style.display = 'none';
+    });
+
+    emailInput.addEventListener('input', function() {
+        emailError.style.display = 'none';
     });
 });
 </script>
