@@ -35,7 +35,6 @@ class OrderAdminController extends Controller
     }
 
     // Elimina un ordine (se necessario)
-
     public function destroy($id)
     {
         $order = Order::findOrFail($id);

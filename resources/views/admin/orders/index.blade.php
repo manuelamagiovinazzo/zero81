@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestione Ordini - Zero81</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         body {
             background-color: #222;
@@ -92,6 +93,24 @@
             transform: scale(1.05);
         }
     </style>
+    <script>
+        function confirmDelete(button) {
+            Swal.fire({
+                title: 'Sei sicuro?',
+                text: "Non potrai annullare questa operazione!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sì, rimuovi!',
+                cancelButtonText: 'Annulla'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    button.closest('form').submit();
+                }
+            })
+        }
+    </script>
 </head>
 <body>
     <div class="container my-5">
@@ -118,6 +137,7 @@
                     <th>Indirizzo di Consegna</th>
                     <th>Fascia Oraria</th>
                     <th>Dettagli</th>
+                    <th>Azioni</th>
                 </tr>
             </thead>
             <tbody>
@@ -145,6 +165,13 @@
                             @else
                                 Nessun dettaglio disponibile
                             @endif
+                        </td>
+                        <td>
+                            <form action="{{ route('admin.orders.destroy', $order->id) }}" method="POST" class="delete-order-form">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button" class="btn btn-danger" onclick="confirmDelete(this)">Rimuovi</button>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
